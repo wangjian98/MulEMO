@@ -1,0 +1,57 @@
+{
+  "n_models": 6,
+  "checkpoints": [
+    "/home/ubuntu/mulEMO/ch-sims-v2/results/models/flowmamba_o/flowmamba_o-sims3l-123.pth",
+    "/home/ubuntu/mulEMO/ch-sims-v2/results/models/flowmamba_o/flowmamba_o-sims3l-2024.pth",
+    "/home/ubuntu/mulEMO/ch-sims-v2/results/models/flowmamba_o/flowmamba_o-sims3l-31415.pth",
+    "/home/ubuntu/mulEMO/ch-sims-v2/results/models/flowmamba_o/flowmamba_o-sims3l-42.pth",
+    "/home/ubuntu/mulEMO/ch-sims-v2/results/models/flowmamba_o/flowmamba_o-sims3l-777.pth",
+    "/home/ubuntu/mulEMO/ch-sims-v2/results/models/flowmamba_o/flowmamba_o-sims3l-88888.pth"
+  ],
+  "individual_acc2": [
+    81.33462282398453,
+    81.23791102514507,
+    83.2688588007737,
+    57.73694390715667,
+    82.20502901353966,
+    82.1083172147002
+  ],
+  "individual_acc5": [
+    54.25531914893617,
+    57.73694390715667,
+    58.027079303675045,
+    32.785299806576404,
+    55.99613152804642,
+    58.80077369439072
+  ],
+  "individual_mae": [
+    "0.29134068",
+    "0.28872293",
+    "0.28835946",
+    "0.50960916",
+    "0.30573466",
+    "0.28340706"
+  ],
+  "ensemble_mean": {
+    "Mult_acc_2": 0.8278529980657641,
+    "Mult_acc_2_weak": 0.7474120082815735,
+    "Mult_acc_3": 0.7543520309477756,
+    "Mult_acc_5": 0.5290135396518375,
+    "F1_score": 0.8285531706279378,
+    "MAE": 0.28936082124710083,
+    "Corr": 0.7358095001043862,
+    "R_squre": 0.5388979911804199
+  },
+  "ensemble_median": {
+    "Mult_acc_2": 0.8230174081237911,
+    "Mult_acc_2_weak": 0.7412008281573499,
+    "Mult_acc_3": 0.7591876208897486,
+    "Mult_acc_5": 0.5812379110251451,
+    "F1_score": 0.8237523640381955,
+    "MAE": 0.2813321352005005,
+    "Corr": 0.7358570534990108,
+    "R_squre": 0.5143092274665833
+  },
+  "sota_acc2": 82.9,
+  "v6_ref_acc2": 82.48
+}

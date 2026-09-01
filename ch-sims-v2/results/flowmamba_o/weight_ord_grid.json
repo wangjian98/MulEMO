@@ -1,0 +1,67 @@
+[
+  {
+    "weight_ord": 0.1,
+    "acc5_mean": 57.93,
+    "acc5_std": 0,
+    "mae_mean": 28.6,
+    "mae_std": 0,
+    "acc5_vals": [
+      57.93
+    ],
+    "mae_vals": [
+      28.6
+    ]
+  },
+  {
+    "weight_ord": 0.3,
+    "acc5_mean": 58.19,
+    "acc5_std": 0,
+    "mae_mean": 28.68,
+    "mae_std": 0,
+    "acc5_vals": [
+      58.19
+    ],
+    "mae_vals": [
+      28.68
+    ]
+  },
+  {
+    "weight_ord": 0.5,
+    "acc5_mean": 56.67,
+    "acc5_std": 0,
+    "mae_mean": 28.48,
+    "mae_std": 0,
+    "acc5_vals": [
+      56.67
+    ],
+    "mae_vals": [
+      28.48
+    ]
+  },
+  {
+    "weight_ord": 1.0,
+    "acc5_mean": 55.96,
+    "acc5_std": 0,
+    "mae_mean": 29.65,
+    "mae_std": 0,
+    "acc5_vals": [
+      55.96
+    ],
+    "mae_vals": [
+      29.65
+    ]
+  },
+  {
+    "weight_ord": 2.0,
+    "acc5_mean": 48.74,
+    "acc5_std": 0,
+    "mae_mean": 34.94,
+    "mae_std": 0,
+    "acc5_vals": [
+      48.74
+    ],
+    "mae_vals": [
+      34.94
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "weight_ord": 0.3,
+    "weight_info_nce": 0.0,
+    "acc5_mean": 56.67,
+    "acc5_std": 0,
+    "mae_mean": 28.48,
+    "mae_std": 0,
+    "acc5_vals": [
+      56.67
+    ],
+    "mae_vals": [
+      28.48
+    ]
+  }
+]
