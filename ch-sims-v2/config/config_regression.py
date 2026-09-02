@@ -178,8 +178,10 @@ class ConfigRegression():
                 'need_normalized': True,
                 'use_bert': True,
                 'use_bert_finetune': False,
-                'early_stop': 8,
+                'early_stop': 1,
                 'text_dim': 768,
+                # === 方式 A: 启用 raw sequence (取消池化) ===
+                'use_raw_sequence': True,
                 # === FlowMambaO 专属超参数 ===
                 'flow_hidden': 512,
                 'flow_n_steps': 20,
