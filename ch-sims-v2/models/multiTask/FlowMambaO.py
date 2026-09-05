@@ -11,8 +11,6 @@ MulEMO Project Contributors (anonymous), based on ch-sims-v2 official architectu
 """
 
 from __future__ import print_function
-import sys
-import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -23,103 +21,33 @@ from models.subNets.BertTextEncoder import BertTextEncoder
 
 
 # === Mamba fallback 检测 ===
-# 优先级: mamba_ssm (CUDA 编译版, 快) > mamba_pure_pytorch (纯 PyTorch, 慢但无编译) > LSTM
 try:
     from mamba_ssm import Mamba
     _HAS_MAMBA = True
-    _MAMBA_BACKEND = "mamba_ssm"
 except ImportError:
-    import sys as _sys, os as _os
-    _ref_dir = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_mamba_ref")
-    if _ref_dir not in _sys.path:
-        _sys.path.insert(0, _ref_dir)
-    try:
-        from mamba_pure_pytorch import Mamba
-        _HAS_MAMBA = True
-        _MAMBA_BACKEND = "pure_pytorch"
-    except ImportError:
-        _HAS_MAMBA = False
-        _MAMBA_BACKEND = None
+    _HAS_MAMBA = False
 
 
 __all__ = ['FlowMambaO']
 
 
-class MambaEncoder(nn.Module):
-    """方式 A: 用 Mamba 处理 raw sequence (替代 SubNet 处理池化单向量)
-    输入 (B, in_size) 或 (B, T, in_size), 输出 (B, hidden)
-    - pooled (B, in_size): 内部 unsqueeze (B, 1, in_size) → Mamba → mean pool → (B, hidden)
-    - raw (B, T, in_size): Mamba 处理时序 → mean pool → (B, hidden)
-    """
-    def __init__(self, in_size, hidden_size, mamba_layers=2, mamba_d_state=64, dropout=0.1):
-        super().__init__()
-        self.in_size = in_size
-        self.hidden_size = hidden_size
-        # 引入 Mamba (CUDA 失败时 fallback 到 pure_pytorch)
-        try:
-            from mamba_ssm import Mamba as _Mamba
-            self.mamba_cls = 'mamba_ssm'
-        except ImportError:
-            import os as _os
-            _ref_dir = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '_mamba_ref')
-            if _ref_dir not in sys.path:
-                sys.path.insert(0, _ref_dir)
-            from mamba_pure_pytorch import Mamba as _Mamba
-            self.mamba_cls = 'mamba_pure_pytorch'
-        self._Mamba = _Mamba
-
-        self.norm = nn.LayerNorm(in_size)
-        self.dropout = nn.Dropout(p=dropout)
-        self.linear_in = nn.Linear(in_size, hidden_size)
-        # 双向 Mamba: 2 个方向各一个, 拼接 (MambaFusion 也用同样模式)
-        self.fwd_mamba = self._Mamba(d_model=hidden_size, d_state=mamba_d_state, n_layers=mamba_layers)
-        self.bwd_mamba = self._Mamba(d_model=hidden_size, d_state=mamba_d_state, n_layers=mamba_layers)
-        self.linear_out = nn.Linear(hidden_size * 2, hidden_size)
-        self.layer_norm_out = nn.LayerNorm(hidden_size)
-
-    def forward(self, x):
-        """
-        x: (B, in_size) 或 (B, T, in_size)
-        Returns: (B, hidden_size)
-        """
-        if x.dim() == 2:
-            x = x.unsqueeze(1)  # (B, 1, in_size)
-        # norm + linear_in
-        h = self.norm(x)
-        h = self.dropout(h)
-        h = F.relu(self.linear_in(h))  # (B, T, hidden)
-        # 双向 Mamba
-        fwd_out = self.fwd_mamba(h)  # (B, T, hidden)
-        bwd_x = torch.flip(h, dims=[1])
-        bwd_out = torch.flip(self.bwd_mamba(bwd_x), dims=[1])  # (B, T, hidden)
-        merged = torch.cat([fwd_out, bwd_out], dim=-1)  # (B, T, hidden*2)
-        h = F.relu(self.linear_out(merged))  # (B, T, hidden)
-        h = self.layer_norm_out(h)
-        # mean pool (T 可能 1 或更大)
-        out = h.mean(dim=1)  # (B, hidden)
-        return out
-
-
 class SubNet(nn.Module):
-    """通用 SubNet: 支持 (B, in_size) 或 (B, T, in_size) 输入
-    - 原 V1 用 BatchNorm1d (仅支持 B, in_size)
-    - 方式 A 改用 LayerNorm (per-feature, 支持任意 T 维度)"""
+    """标准 SubNet（沿用 ch-sims-v2 官方 V1 实现）"""
     def __init__(self, in_size, hidden_size, dropout):
         super(SubNet, self).__init__()
-        self.norm = nn.LayerNorm(in_size)  # 方式 A 改动: BatchNorm1d → LayerNorm
+        self.norm = nn.BatchNorm1d(in_size)
         self.drop = nn.Dropout(p=dropout)
         self.linear_1 = nn.Linear(in_size, hidden_size)
         self.linear_2 = nn.Linear(hidden_size, hidden_size)
         self.linear_3 = nn.Linear(hidden_size, hidden_size)
 
     def forward(self, x):
-        # x: (B, in_size) 或 (B, T, in_size)
         normed = self.norm(x)
         dropped = self.drop(normed)
         y_1 = F.relu(self.linear_1(dropped))
         y_2 = F.relu(self.linear_2(y_1))
         y_3 = F.relu(self.linear_3(y_2))
-        return y_3  # 保持原始 shape: (B, hidden) 或 (B, T, hidden)
+        return y_3
 
 
 from models.multiTask.UniAnchorRectifiedFlow import UniAnchorRectifiedFlow
@@ -137,7 +65,7 @@ class MambaFusion(nn.Module):
         self.bidirectional = bidirectional
 
         if _HAS_MAMBA:
-            print(f"[FlowMambaO] 使用 Mamba (backend={_MAMBA_BACKEND})")
+            print(f"[FlowMambaO] 使用 Mamba (mamba_ssm 已安装)")
             # 单向 Mamba + 双向时，用 2 个方向
             self.fwd_mamba = Mamba(d_model=in_dim, d_state=d_state, n_layers=n_layers)
             if bidirectional:
@@ -148,14 +76,35 @@ class MambaFusion(nn.Module):
                 self.proj = nn.Linear(in_dim, out_dim)
             self.backbone_type = 'mamba'
         else:
-            print(f"[FlowMambaO] mamba_ssm 不可用, fallback 到 BiLSTM (n_layers={n_layers})")
-            self.lstm = nn.LSTM(
-                in_dim, in_dim // 2 if bidirectional else in_dim,
-                num_layers=n_layers, batch_first=True,
-                bidirectional=bidirectional, dropout=dropout if n_layers > 1 else 0
-            )
-            self.proj = nn.Linear(in_dim, out_dim)
-            self.backbone_type = 'lstm'
+            # fallback chain: mamba_pure_pytorch -> BiLSTM
+            try:
+                import sys as _sys, os as _os
+                _ref_dir = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_mamba_ref")
+                if _ref_dir not in _sys.path:
+                    _sys.path.insert(0, _ref_dir)
+                from mamba_pure_pytorch import Mamba as _PureMamba
+                _PURE_OK = True
+            except ImportError:
+                _PURE_OK = False
+            if _PURE_OK:
+                print(f"[FlowMambaO] mamba_ssm 不可用, fallback 到 mamba_pure_pytorch (proj shape 兼容老 ckpt)")
+                self.fwd_mamba = _PureMamba(d_model=in_dim, d_state=d_state, n_layers=n_layers)
+                if bidirectional:
+                    self.bwd_mamba = _PureMamba(d_model=in_dim, d_state=d_state, n_layers=n_layers)
+                    self.proj = nn.Linear(in_dim * 2, out_dim)
+                else:
+                    self.bwd_mamba = None
+                    self.proj = nn.Linear(in_dim, out_dim)
+                self.backbone_type = 'mamba'
+            else:
+                print(f"[FlowMambaO] mamba_pure_pytorch 也不可用, fallback 到 BiLSTM (n_layers={n_layers})")
+                self.lstm = nn.LSTM(
+                    in_dim, in_dim // 2 if bidirectional else in_dim,
+                    num_layers=n_layers, batch_first=True,
+                    bidirectional=bidirectional, dropout=dropout if n_layers > 1 else 0
+                )
+                self.proj = nn.Linear(in_dim, out_dim)
+                self.backbone_type = 'lstm'
 
         self.layer_norm = nn.LayerNorm(out_dim)
         self.dropout = nn.Dropout(dropout)
@@ -320,16 +269,8 @@ class FlowMambaO(nn.Module):
         av_dim = max(args.hidden_dims[1], args.hidden_dims[2])
         self.align_proj_av = nn.Linear(self.text_hidden, av_dim)
         self.audio_prob, self.video_prob, self.text_prob = args.dropouts
-        # 方式 A: 默认用 MambaEncoder 处理 raw/pooled 序列
-        # (即使 use_raw_sequence=False, MambaEncoder 也能处理 pooled (B, in_size) 因为内部 unsqueeze)
-        self.audio_model = MambaEncoder(self.audio_in, self.audio_hidden,
-                                         mamba_layers=getattr(args, 'mamba_layers', 2),
-                                         mamba_d_state=getattr(args, 'mamba_d_state', 64),
-                                         dropout=self.audio_prob)
-        self.video_model = MambaEncoder(self.video_in, self.video_hidden,
-                                         mamba_layers=getattr(args, 'mamba_layers', 2),
-                                         mamba_d_state=getattr(args, 'mamba_d_state', 64),
-                                         dropout=self.video_prob)
+        self.audio_model = SubNet(self.audio_in, self.audio_hidden, self.audio_prob)
+        self.video_model = SubNet(self.video_in, self.video_hidden, self.video_prob)
         # text 投影
         self.tliner = nn.Linear(self.text_in, self.text_hidden)
         self.text_dropout = nn.Dropout(p=self.text_prob)
@@ -395,18 +336,8 @@ class FlowMambaO(nn.Module):
         text_h = self.tliner(self.text_dropout(text_emb))  # (B, text_hidden)
 
         # audio/video: SubNet
-        # 方式 A: use_raw_sequence 时 audio_x/video_x 是 (B, T, in_size)
-        #        SubNet 输出 (B, T, hidden), mean pool → (B, hidden)
-        # 默认: 池化数据 (B, in_size), SubNet 输出 (B, hidden)
-        use_raw = getattr(self.args, 'use_raw_sequence', False)
-        if use_raw and audio_x.dim() == 3 and video_x.dim() == 3:
-            # raw sequence 路径 (T_a, T_v 可能不同)
-            # 注意: MambaEncoder 内部已经 mean pool 输出 (B, hidden), 不要在外面再 mean
-            audio_h = self.audio_model(audio_x)  # (B, audio_hidden)
-            video_h = self.video_model(video_x)  # (B, video_hidden)
-        else:
-            audio_h = self.audio_model(audio_x.squeeze(1) if audio_x.dim() > 2 else audio_x)  # (B, audio_hidden)
-            video_h = self.video_model(video_x.squeeze(1) if video_x.dim() > 2 else video_x)  # (B, video_hidden)
+        audio_h = self.audio_model(audio_x.squeeze(1) if audio_x.dim() > 2 else audio_x)  # (B, audio_hidden)
+        video_h = self.video_model(video_x.squeeze(1) if video_x.dim() > 2 else video_x)  # (B, video_hidden)
 
         # ====== 2. 单模态锚定整流流 ======
         audio_corrected, flow_loss_audio = self.audio_flow(text_h, audio_h)

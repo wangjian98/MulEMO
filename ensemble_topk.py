@@ -149,6 +149,10 @@ def main():
     args = parse_args()
     cfg = ConfigRegression(args)
     args = cfg.get_config()
+    # 临时覆盖: 老 ckpt 训练时 audio 是 pooled (B, 25) 模式, 不是 raw (B, T, 25)
+    if hasattr(args, "use_raw_sequence"):
+        args.use_raw_sequence = False
+        print("[patch] use_raw_sequence -> False (pooled mode for 老 ckpt 兼容)")
     if torch.cuda.is_available():
         device = torch.device('cuda:0')
     else:
