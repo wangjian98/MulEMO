@@ -4,78 +4,36 @@ __pycache__/
 *$py.class
 *.so
 .Python
+*.egg-info/
 .pytest_cache/
-.coverage
-htmlcov/
 
-# Virtual env
+# 虚拟环境
 .venv/
 venv/
-ENV/
+venv311/
+.env
 
-# Logs
-logs/
-*.log
-/tmp_v*.log
-
-# Models / checkpoints (too large)
-results/models/
-*.pth
-*.pt
-*.pkl
-*.npy
-*.npz
-*.bin
-
-# Pre-trained models (local only)
-pretrained_model/
-
-# Raw data (too large)
-data/
-CH-SIMSv2.0/
-*.mp4
-*.avi
-*.wav
-*.jpg
-*.png
-
-# Large intermediate files
-outputs/
-workspaces/
-uploads/
-exports/
-stored-procedure/
-
-# OS / IDE
+# 系统
 .DS_Store
-.idea/
-.vscode/
+Thumbs.db
 *.swp
 *.swo
 
-# Backups
-*.bak
-*.bak_*
-.bak_*/
-.git.thuiar_backup/
+# IDE
+.idea/
+.vscode/
+*.iml
 
-# Docker / build
-Dockerfile
-docker-compose*.yml
-deploy.bat
-deploy.sh
+# mulEMO 大文件 - 不进 git (单独存 COS / 本地备份)
+ch-sims-v2/results/models/flowmamba_o/**/*.pth
+ch-sims-v2/results/models/**/*.pth
+*.pth
 
-# Vendor / package internals
-vendor/
-__pycache__/
-*.egg-info/
+# method_a 是独立话题，等用户决定
+ch-sims-v2/results/method_a_5fold/
+ch-sims-v2/results/method_a_dryrun/
 
-# Notebook checkpoints
-.ipynb_checkpoints/
-
-# Reference docs / PDFs not part of source
-reference/
-*.pdf
-
-# Sentinel / log files (project-specific)
-watchdog.sh
+# 临时日志
+/tmp/*.log
+/tmp/v*_ensemble*.log
+/tmp/v*_seed*.log
