@@ -1,0 +1,8 @@
+待处理 500 条 (shard 0/8)
+已完成 20 条（续跑）
+[100/500] ok=97 fail=0 skip=3 421s eta=1685s
+[200/500] ok=197 fail=0 skip=3 793s eta=1189s
+[300/500] ok=297 fail=0 skip=3 1173s eta=782s
+[400/500] ok=397 fail=0 skip=3 1516s eta=379s
+[500/500] ok=497 fail=0 skip=3 1808s eta=0s
+DONE ok=497 fail=0 skip=3 in 1808s

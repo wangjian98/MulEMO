@@ -1,0 +1,5 @@
+tag=bgeb d=768 train=(2722, 768) valid=(647, 768)
+[bgeb|s0] valid acc=0.6832 macro_f1=0.5651 cls1rec=0.2097 (ep52)
+[bgeb|s1] valid acc=0.6832 macro_f1=0.5626 cls1rec=0.1935 (ep146)
+[bgeb|s2] valid acc=0.6878 macro_f1=0.5519 cls1rec=0.1613 (ep68)
+AVG bgeb: acc=0.6847 f1=0.5599 cls1=0.1882

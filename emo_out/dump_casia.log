@@ -1,0 +1,14 @@
+tag=casia n=1200 layers=[48]
+funasr version: 1.4.16.
+2026-10-27 01:41:17,668 [INFO] download models from model hub: ms
+2026-10-27 01:41:17,709 [WARNING] trust_remote_code: False
+2026-10-27 01:41:19,566 [INFO] Loading pretrained params from /home/ubuntu/mulEMO/models/models/iic--SenseVoiceSmall/snapshots/master/model.pt
+2026-10-27 01:41:19,775 [INFO] ckpt: /home/ubuntu/mulEMO/models/models/iic--SenseVoiceSmall/snapshots/master/model.pt
+2026-10-27 01:41:24,176 [INFO] scope_map: ['module.', 'None']
+2026-10-27 01:41:24,176 [INFO] excludes: None
+2026-10-27 01:41:24,295 [INFO] Loading ckpt: /home/ubuntu/mulEMO/models/models/iic--SenseVoiceSmall/snapshots/master/model.pt, status: <All keys matched successfully>
+[400/1200] 9s eta=19s
+[800/1200] 18s eta=9s
+[1200/1200] 27s eta=0s
+saved train: 1200 samples
+DONE 27s nfail=0

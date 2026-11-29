@@ -1,0 +1,5 @@
+tag=bges d=512 train=(2722, 512) valid=(647, 512)
+[bges|s0] valid acc=0.6878 macro_f1=0.5356 cls1rec=0.1129 (ep18)
+[bges|s1] valid acc=0.6832 macro_f1=0.5475 cls1rec=0.1452 (ep18)
+[bges|s2] valid acc=0.6770 macro_f1=0.5547 cls1rec=0.1774 (ep19)
+AVG bges: acc=0.6826 f1=0.5459 cls1=0.1452

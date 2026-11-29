@@ -1,0 +1,45 @@
+loaded train=2722 valid=647 test=1034 frames=frames_pho
+vocab(auto)=392
+[ppg|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|ce|s0] ep0 loss=1.0453 valid_acc=0.4884 valid_f1=0.2884
+  [ppg|ce|s0] ep10 loss=0.9482 valid_acc=0.5255 valid_f1=0.3271
+  [ppg|ce|s0] ep20 loss=0.8406 valid_acc=0.4745 valid_f1=0.3330
+  [ppg|ce|s0] ep30 loss=0.7291 valid_acc=0.5162 valid_f1=0.3660
+  [ppg|ce|s0] ep40 loss=0.6470 valid_acc=0.5023 valid_f1=0.3614
+>>> ppg|ce|s0 accsel acc=0.5155 f1=0.3273 | f1sel acc=0.5300 f1=0.3753 | calib acc=0.4768 f1=0.3915
+[ppg|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|ce|s1] ep0 loss=1.1329 valid_acc=0.5270 valid_f1=0.2553
+  [ppg|ce|s1] ep10 loss=0.9533 valid_acc=0.5162 valid_f1=0.3612
+  [ppg|ce|s1] ep20 loss=0.8423 valid_acc=0.5054 valid_f1=0.3387
+  [ppg|ce|s1] ep30 loss=0.7377 valid_acc=0.4961 valid_f1=0.3403
+  [ppg|ce|s1] ep40 loss=0.6619 valid_acc=0.4961 valid_f1=0.3535
+>>> ppg|ce|s1 accsel acc=0.5135 f1=0.3417 | f1sel acc=0.5010 f1=0.3869 | calib acc=0.4662 f1=0.3904
+[ppg|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|ce|s2] ep0 loss=1.0957 valid_acc=0.4575 valid_f1=0.2822
+  [ppg|ce|s2] ep10 loss=0.9644 valid_acc=0.4838 valid_f1=0.3329
+  [ppg|ce|s2] ep20 loss=0.8576 valid_acc=0.5131 valid_f1=0.3444
+  [ppg|ce|s2] ep30 loss=0.7373 valid_acc=0.4791 valid_f1=0.3339
+  [ppg|ce|s2] ep40 loss=0.6755 valid_acc=0.4853 valid_f1=0.3454
+>>> ppg|ce|s2 accsel acc=0.5329 f1=0.3661 | f1sel acc=0.5222 f1=0.3776 | calib acc=0.4584 f1=0.3808
+[ppg|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s0] ep0 loss=1.1997 valid_acc=0.4019 valid_f1=0.3126
+  [ppg|cw|s0] ep10 loss=1.1035 valid_acc=0.5301 valid_f1=0.3699
+  [ppg|cw|s0] ep20 loss=0.9701 valid_acc=0.3972 valid_f1=0.3555
+  [ppg|cw|s0] ep30 loss=0.7982 valid_acc=0.4884 valid_f1=0.4264
+  [ppg|cw|s0] ep40 loss=0.7085 valid_acc=0.4807 valid_f1=0.4218
+>>> ppg|cw|s0 accsel acc=0.5213 f1=0.3768 | f1sel acc=0.4478 f1=0.3741 | calib acc=0.4710 f1=0.3859
+[ppg|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s1] ep0 loss=1.2277 valid_acc=0.4235 valid_f1=0.3243
+  [ppg|cw|s1] ep10 loss=1.1115 valid_acc=0.3400 valid_f1=0.3312
+  [ppg|cw|s1] ep20 loss=0.9471 valid_acc=0.4791 valid_f1=0.3846
+  [ppg|cw|s1] ep30 loss=0.8174 valid_acc=0.4714 valid_f1=0.3938
+  [ppg|cw|s1] ep40 loss=0.7157 valid_acc=0.4668 valid_f1=0.3914
+>>> ppg|cw|s1 accsel acc=0.4797 f1=0.2885 | f1sel acc=0.5087 f1=0.3947 | calib acc=0.5164 f1=0.3986
+[ppg|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s2] ep0 loss=1.2109 valid_acc=0.4127 valid_f1=0.3076
+  [ppg|cw|s2] ep10 loss=1.1134 valid_acc=0.4668 valid_f1=0.3339
+  [ppg|cw|s2] ep20 loss=0.9502 valid_acc=0.4668 valid_f1=0.4016
+  [ppg|cw|s2] ep30 loss=0.8080 valid_acc=0.4498 valid_f1=0.3754
+  [ppg|cw|s2] ep40 loss=0.7171 valid_acc=0.4590 valid_f1=0.3891
+>>> ppg|cw|s2 accsel acc=0.4749 f1=0.3705 | f1sel acc=0.4362 f1=0.3635 | calib acc=0.4449 f1=0.3683
+saved -> /home/ubuntu/mulEMO/emo_out/u1_res_pho_ppg.json

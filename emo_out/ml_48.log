@@ -1,0 +1,50 @@
+layers=[48] frames=frames train=2722 valid=647 test=1034
+[ml|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+/home/ubuntu/mulEMO/train_ml.py:175: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"  [ml|{loss_kind}|s{seed}] ep{ep} loss={float(loss):.4f} "
+  [ml|ce|s0] ep0 loss=1.0615 valid_acc=0.5580 valid_f1=0.3309
+  [ml|ce|s0] ep10 loss=0.3048 valid_acc=0.6878 valid_f1=0.5517
+  [ml|ce|s0] ep20 loss=0.0346 valid_acc=0.6971 valid_f1=0.5232
+  [ml|ce|s0] ep30 loss=0.0104 valid_acc=0.6909 valid_f1=0.5406
+  [ml|ce|s0] ep40 loss=0.0025 valid_acc=0.7032 valid_f1=0.5663
+  [ml|ce|s0] ep49 loss=0.0018 valid_acc=0.7079 valid_f1=0.5703
+>>> ml|layers=[48]|ce|s0 accsel acc=0.7079 f1=0.5342 | calib acc=0.6770 f1=0.5824
+[ml|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [ml|ce|s1] ep0 loss=0.9151 valid_acc=0.5518 valid_f1=0.3479
+  [ml|ce|s1] ep10 loss=0.5417 valid_acc=0.6940 valid_f1=0.5543
+  [ml|ce|s1] ep20 loss=0.0320 valid_acc=0.6940 valid_f1=0.5637
+  [ml|ce|s1] ep30 loss=0.0035 valid_acc=0.6847 valid_f1=0.5478
+  [ml|ce|s1] ep40 loss=0.0012 valid_acc=0.6940 valid_f1=0.5453
+  [ml|ce|s1] ep49 loss=0.0014 valid_acc=0.6878 valid_f1=0.5540
+>>> ml|layers=[48]|ce|s1 accsel acc=0.7021 f1=0.5292 | calib acc=0.7002 f1=0.5841
+[ml|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [ml|ce|s2] ep0 loss=1.0291 valid_acc=0.5935 valid_f1=0.3753
+  [ml|ce|s2] ep10 loss=0.1949 valid_acc=0.7218 valid_f1=0.5276
+  [ml|ce|s2] ep20 loss=0.0654 valid_acc=0.6770 valid_f1=0.5517
+  [ml|ce|s2] ep30 loss=0.0035 valid_acc=0.6893 valid_f1=0.5306
+  [ml|ce|s2] ep40 loss=0.0018 valid_acc=0.6862 valid_f1=0.5267
+  [ml|ce|s2] ep49 loss=0.0033 valid_acc=0.6893 valid_f1=0.5357
+>>> ml|layers=[48]|ce|s2 accsel acc=0.7166 f1=0.5276 | calib acc=0.7157 f1=0.5892
+[ml|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ml|cw|s0] ep0 loss=1.1157 valid_acc=0.5178 valid_f1=0.3811
+  [ml|cw|s0] ep10 loss=0.2904 valid_acc=0.6770 valid_f1=0.5933
+  [ml|cw|s0] ep20 loss=0.0255 valid_acc=0.6909 valid_f1=0.5527
+  [ml|cw|s0] ep30 loss=0.0056 valid_acc=0.6646 valid_f1=0.5483
+  [ml|cw|s0] ep40 loss=0.0031 valid_acc=0.7048 valid_f1=0.5609
+  [ml|cw|s0] ep49 loss=0.0006 valid_acc=0.6909 valid_f1=0.5503
+>>> ml|layers=[48]|cw|s0 accsel acc=0.6779 f1=0.5266 | calib acc=0.6760 f1=0.5584
+[ml|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ml|cw|s1] ep0 loss=1.1959 valid_acc=0.5023 valid_f1=0.3702
+  [ml|cw|s1] ep10 loss=0.6086 valid_acc=0.6553 valid_f1=0.5493
+  [ml|cw|s1] ep20 loss=0.0283 valid_acc=0.6816 valid_f1=0.5560
+  [ml|cw|s1] ep30 loss=0.0025 valid_acc=0.6785 valid_f1=0.5375
+  [ml|cw|s1] ep40 loss=0.0009 valid_acc=0.6785 valid_f1=0.5262
+  [ml|cw|s1] ep49 loss=0.0018 valid_acc=0.6785 valid_f1=0.5265
+>>> ml|layers=[48]|cw|s1 accsel acc=0.7041 f1=0.5525 | calib acc=0.6992 f1=0.5513
+[ml|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ml|cw|s2] ep0 loss=1.1847 valid_acc=0.5440 valid_f1=0.3999
+  [ml|cw|s2] ep10 loss=0.2433 valid_acc=0.7079 valid_f1=0.5322
+  [ml|cw|s2] ep20 loss=0.0097 valid_acc=0.6955 valid_f1=0.5447
+  [ml|cw|s2] ep30 loss=0.0049 valid_acc=0.6770 valid_f1=0.5487
+  [ml|cw|s2] ep40 loss=0.0011 valid_acc=0.6971 valid_f1=0.5687

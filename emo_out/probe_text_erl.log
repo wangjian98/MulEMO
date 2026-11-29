@@ -1,0 +1,5 @@
+tag=erl d=768 train=(2722, 768) valid=(647, 768)
+[erl|s0] valid acc=0.6522 macro_f1=0.5200 cls1rec=0.1452 (ep101)
+[erl|s1] valid acc=0.6646 macro_f1=0.5232 cls1rec=0.1290 (ep54)
+[erl|s2] valid acc=0.6553 macro_f1=0.5152 cls1rec=0.1290 (ep31)
+AVG erl: acc=0.6574 f1=0.5194 cls1=0.1344

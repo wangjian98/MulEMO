@@ -1,0 +1,45 @@
+loaded train=2722 valid=647 test=1034 frames=frames
+vocab(auto)=25020
+[hemo|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s0] ep0 loss=1.0213 valid_acc=0.5765 valid_f1=0.3648
+  [hemo|ce|s0] ep10 loss=0.0816 valid_acc=0.6971 valid_f1=0.4933
+  [hemo|ce|s0] ep20 loss=0.0037 valid_acc=0.6893 valid_f1=0.5302
+  [hemo|ce|s0] ep30 loss=0.0021 valid_acc=0.6754 valid_f1=0.5133
+  [hemo|ce|s0] ep40 loss=0.0008 valid_acc=0.6801 valid_f1=0.5069
+>>> hemo|ce|s0 accsel acc=0.6741 f1=0.5544 | f1sel acc=0.6692 f1=0.5679 | calib acc=0.6692 f1=0.5631
+[hemo|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s1] ep0 loss=1.0345 valid_acc=0.5209 valid_f1=0.2491
+  [hemo|ce|s1] ep10 loss=0.0684 valid_acc=0.6785 valid_f1=0.5171
+  [hemo|ce|s1] ep20 loss=0.0043 valid_acc=0.6862 valid_f1=0.5265
+  [hemo|ce|s1] ep30 loss=0.0015 valid_acc=0.6832 valid_f1=0.5173
+  [hemo|ce|s1] ep40 loss=0.0008 valid_acc=0.6801 valid_f1=0.5149
+>>> hemo|ce|s1 accsel acc=0.6896 f1=0.5491 | f1sel acc=0.6663 f1=0.5670 | calib acc=0.6277 f1=0.5473
+[hemo|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s2] ep0 loss=1.0334 valid_acc=0.6105 valid_f1=0.4231
+  [hemo|ce|s2] ep10 loss=0.0747 valid_acc=0.6893 valid_f1=0.5099
+  [hemo|ce|s2] ep20 loss=0.0032 valid_acc=0.6909 valid_f1=0.5350
+  [hemo|ce|s2] ep30 loss=0.0033 valid_acc=0.6955 valid_f1=0.4985
+  [hemo|ce|s2] ep40 loss=0.0019 valid_acc=0.6816 valid_f1=0.5130
+>>> hemo|ce|s2 accsel acc=0.6857 f1=0.4778 | f1sel acc=0.6702 f1=0.5766 | calib acc=0.6809 f1=0.5725
+[hemo|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s0] ep0 loss=1.1965 valid_acc=0.5487 valid_f1=0.4071
+  [hemo|cw|s0] ep10 loss=0.0961 valid_acc=0.7094 valid_f1=0.5288
+  [hemo|cw|s0] ep20 loss=0.0045 valid_acc=0.6832 valid_f1=0.5371
+  [hemo|cw|s0] ep30 loss=0.0024 valid_acc=0.6971 valid_f1=0.5394
+  [hemo|cw|s0] ep40 loss=0.0009 valid_acc=0.7032 valid_f1=0.5525
+>>> hemo|cw|s0 accsel acc=0.6905 f1=0.5441 | f1sel acc=0.6286 f1=0.5508 | calib acc=0.6721 f1=0.5490
+[hemo|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s1] ep0 loss=1.1875 valid_acc=0.4915 valid_f1=0.3530
+  [hemo|cw|s1] ep10 loss=0.0861 valid_acc=0.6878 valid_f1=0.5334
+  [hemo|cw|s1] ep20 loss=0.0048 valid_acc=0.6816 valid_f1=0.5226
+  [hemo|cw|s1] ep30 loss=0.0022 valid_acc=0.6754 valid_f1=0.5178
+  [hemo|cw|s1] ep40 loss=0.0009 valid_acc=0.6924 valid_f1=0.5313
+>>> hemo|cw|s1 accsel acc=0.7012 f1=0.5668 | f1sel acc=0.5745 f1=0.5214 | calib acc=0.6567 f1=0.5702
+[hemo|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s2] ep0 loss=1.1822 valid_acc=0.5672 valid_f1=0.3981
+  [hemo|cw|s2] ep10 loss=0.0978 valid_acc=0.6847 valid_f1=0.5390
+  [hemo|cw|s2] ep20 loss=0.0035 valid_acc=0.6770 valid_f1=0.5262
+  [hemo|cw|s2] ep30 loss=0.0036 valid_acc=0.6986 valid_f1=0.5360
+  [hemo|cw|s2] ep40 loss=0.0017 valid_acc=0.6816 valid_f1=0.5259
+>>> hemo|cw|s2 accsel acc=0.6789 f1=0.5397 | f1sel acc=0.6654 f1=0.5680 | calib acc=0.6644 f1=0.5714
+saved -> /home/ubuntu/mulEMO/emo_out/u1_res_layer36.json

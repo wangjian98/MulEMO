@@ -69,7 +69,8 @@ class ConfigRegression():
                 'need_normalized': True,
                 'use_bert':True,
                 'use_bert_finetune': False,
-                'early_stop': 8
+                'early_stop': 15,
+                'use_amp': True,  # v2 T4 §1.4: AMP FP16 启用
             },
             # dataset
             'datasetParas':{
@@ -109,7 +110,7 @@ class ConfigRegression():
                 'need_normalized': False,
                 'use_bert':True,
                 'use_bert_finetune': False,
-                'early_stop': 8
+                'early_stop': 15,
             },
             # dataset
             'datasetParas':{
@@ -178,7 +179,7 @@ class ConfigRegression():
                 'need_normalized': True,
                 'use_bert': True,
                 'use_bert_finetune': False,
-                'early_stop': 1,
+                'early_stop': 15,
                 'text_dim': 768,
                 # === 方式 A: 启用 raw sequence (取消池化) ===
                 'use_raw_sequence': True,
@@ -189,9 +190,9 @@ class ConfigRegression():
                 'fusion_dim': 512,
                 'mamba_layers': 2,
                 'mamba_d_state': 64,
-                'fusion_dropout': 0.3,
+                'fusion_dropout': 0.2,
                 'ordinal_hidden': 256,
-                'ordinal_dropout': 0.3,
+                'ordinal_dropout': 0.2,
                 # === 损失权重 ===
                 'weight_ce': 1.0,
                 'weight_reg': 1.0,
@@ -204,11 +205,17 @@ class ConfigRegression():
                 'sims3l':{
                     'hidden_dims': (128, 32, 32),  # text=128, audio=32, video=32
                     'dropouts': (0.1, 0.1, 0.1),
-                    'batch_size': 32,
-                    'learning_rate_bert': 5e-5,
-                    'learning_rate_audio': 5e-4,
-                    'learning_rate_video': 5e-4,
-                    'learning_rate_other': 5e-4,
+                    # === T4 适配 (Plan v2 sec 1.5 - 2026-09-09 patch) ===
+                    # 物理 batch 16 -> 8 (T4 15.36G 显存限制)
+                    # accum_steps 2 -> 4 (等效 batch 仍为 32)
+                    'batch_size': 8,
+                    'accum_steps': 4,
+                    # === 启用 gradient checkpointing (Plan sec 1.4 风险表) ===
+                    'use_grad_checkpoint': True,
+                    'learning_rate_bert': 1e-4,
+                    'learning_rate_audio': 2e-4,
+                    'learning_rate_video': 2e-4,
+                    'learning_rate_other': 2e-4,
                     'weight_decay_bert': 1e-4,
                     'weight_decay_audio': 0,
                     'weight_decay_video': 0,

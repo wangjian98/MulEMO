@@ -162,6 +162,15 @@ def run_normal(args):
         args = init_args
         # load config
         config = ConfigRegression(args)
+        # === 实验手册兼容 patch: 强制 pooled 模式 (Audio (B,25), Video (B,177), not raw sequence) ===
+        # 避免 BatchNorm1d(25) 处理 (B, T, 25) 时把 T 误识别为 num_features
+        try:
+            _cfg = config.get_config()
+            if hasattr(_cfg, 'use_raw_sequence'):
+                _cfg.use_raw_sequence = False
+                print('[patch] use_raw_sequence -> False (pooled mode)')
+        except Exception as e:
+            print('[patch] use_raw_sequence patch failed:', e)
         args = config.get_config()
         setup_seed(seed)
         args.seed = seed

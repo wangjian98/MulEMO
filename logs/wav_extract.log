@@ -1,0 +1,4 @@
+[2026-10-21 23:39:40] START  src=/home/ubuntu/mulEMO/data/raw/Raw dst=/home/ubuntu/mulEMO/data/raw/wave
+[2026-10-21 23:39:41] 待处理: 4479 个真实 mp4 (已排除 macOS ._ 垃圾文件)
+[2026-10-21 23:41:38] DONE  成功=4479  失败=0
+[2026-10-21 23:41:38] 目录: /home/ubuntu/mulEMO/data/raw/wave  占用: 488M

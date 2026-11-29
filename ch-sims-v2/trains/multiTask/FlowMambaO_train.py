@@ -101,7 +101,39 @@ class FlowMambaO():
             {'params': video_params, 'weight_decay': self.args.weight_decay_video, 'lr': self.args.learning_rate_video},
             {'params': model_params_other, 'weight_decay': self.args.weight_decay_other, 'lr': self.args.learning_rate_other},
         ]
-        optimizer = optim.Adam(optimizer_grouped_parameters)
+        # === 实验手册 v1.0 § 1.4: AdamW + 统一 weight_decay=1e-4 ===
+        # 但保留原始 no_decay 组 (weight_decay=0.0) 不被覆盖
+        # 原代码已经按 "bert_params_decay / no_decay" 分好组, 尊重分组
+        for g in optimizer_grouped_parameters:
+            if g['weight_decay'] != 0.0:
+                g['weight_decay'] = 1e-4
+        optimizer = optim.AdamW(
+            optimizer_grouped_parameters,
+            betas=(0.9, 0.999),
+            eps=1e-8,
+        )
+
+        # === 实验手册 § 1.4: CosineAnnealingLR + Warmup 500 步 ===
+        from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
+        # 估算总步数 = epochs × steps_per_epoch (假设 steps_per_epoch ≈ 86)
+        steps_per_epoch = 170  # 2722 train / batch 16 ≈ 170 (T4 15G 适配)
+        max_epochs = getattr(self.args, 'num_epochs', 100)
+        total_steps = max_epochs * steps_per_epoch
+        warmup_steps = 500
+        cosine_steps = max(1, total_steps - warmup_steps)
+
+        warmup_scheduler = LinearLR(
+            optimizer, start_factor=0.1, end_factor=1.0,
+            total_iters=warmup_steps,
+        )
+        cosine_scheduler = CosineAnnealingLR(
+            optimizer, T_max=cosine_steps, eta_min=1e-6,
+        )
+        scheduler = SequentialLR(
+            optimizer,
+            schedulers=[warmup_scheduler, cosine_scheduler],
+            milestones=[warmup_steps],
+        )
 
         # init results
         epochs, best_epoch = 0, 0
@@ -125,16 +157,29 @@ class FlowMambaO():
                     for k in labels.keys():
                         labels[k] = labels[k].to(self.args.device).view(-1, 1)
 
-                    optimizer.zero_grad()
-                    outputs = model(text, audio, vision)
-                    loss = self._compute_loss(outputs, labels)
+                    # === 梯度累积 + AMP (T4 15G 适配) ===
+                    # 每 accum_steps 步 optimizer.step() 一次
+                    accum = getattr(self.args, 'accum_steps', 1)
+                    is_accum_step = ((self._batch_idx % accum) == (accum - 1)) if hasattr(self, '_batch_idx') else True
+                    self._batch_idx = getattr(self, '_batch_idx', -1) + 1
+
+                    with torch.amp.autocast(device_type='cuda', enabled=True, dtype=torch.float16):
+                        outputs = model(text, audio, vision)
+                        loss = self._compute_loss(outputs, labels) / accum
+
+                    # 反向传播
+                    if is_accum_step:
+                        # 第一次时 zero_grad 后面 backward 累加
+                        pass
                     loss.backward()
 
-                    # 梯度裁剪 (Mamba 训练稳定性)
-                    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-
-                    optimizer.step()
-                    train_loss += loss.item()
+                    if is_accum_step:
+                        # 梯度裁剪 (Mamba 训练稳定性)
+                        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                        optimizer.step()
+                        scheduler.step()
+                        optimizer.zero_grad()
+                    train_loss += loss.item() * accum
 
                     # 用 'M' 输出做评估
                     y_pred.append(outputs['M'].cpu())

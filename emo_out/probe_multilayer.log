@@ -1,0 +1,7 @@
+L48 only               layers=[48] acc=0.6878 cls1rec=0.0000  (430s)
+L12 only               layers=[12] acc=0.6275 cls1rec=0.0000  (492s)
+L12+L48                layers=[12, 48] acc=0.6955 cls1rec=0.0968  (1260s)
+L28+L48                layers=[28, 48] acc=0.7079 cls1rec=0.0806  (1238s)
+L12+L28+L36+L48        layers=[12, 28, 36, 48] acc=0.7079 cls1rec=0.0000  (1910s)
+L12+L36                layers=[12, 36] acc=0.7017 cls1rec=0.1290  (867s)
+L36+L48                layers=[36, 48] acc=0.7079 cls1rec=0.1129  (816s)

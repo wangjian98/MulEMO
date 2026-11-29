@@ -1,0 +1,23 @@
+model path: /home/ubuntu/mulEMO/models/ms/models/Qwen--Qwen2.5-1.5B-Instruct/snapshots/master
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:48,  6.99it/s]Loading weights:  22%|██▏       | 75/338 [00:00<00:00, 366.69it/s]Loading weights:  35%|███▍      | 118/338 [00:00<00:00, 342.41it/s]Loading weights:  46%|████▌     | 156/338 [00:00<00:00, 310.16it/s]Loading weights:  56%|█████▌    | 190/338 [00:00<00:00, 290.52it/s]Loading weights:  65%|██████▌   | 221/338 [00:00<00:00, 281.05it/s]Loading weights:  74%|███████▍  | 250/338 [00:00<00:00, 276.85it/s]Loading weights:  83%|████████▎ | 281/338 [00:00<00:00, 282.61it/s]Loading weights:  92%|█████████▏| 310/338 [00:01<00:00, 284.33it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 286.54it/s]
+label token ids: {'负': 99393, '中': 15946, '正': 36556}
+[train] 32/2722 7s eta=584s
+[train] 352/2722 56s eta=374s
+[train] 672/2722 104s eta=318s
+[train] 992/2722 154s eta=268s
+[train] 1312/2722 201s eta=216s
+[train] 1632/2722 250s eta=167s
+[train] 1952/2722 300s eta=118s
+[train] 2272/2722 348s eta=69s
+[train] 2592/2722 399s eta=20s
+saved train: 2722
+[valid] 32/647 5s eta=94s
+[valid] 352/647 54s eta=46s
+[valid] 647/647 101s eta=0s
+saved valid: 647
+[test] 32/1034 5s eta=154s
+[test] 352/1034 54s eta=104s
+[test] 672/1034 101s eta=55s
+[test] 992/1034 152s eta=6s
+saved test: 1034
+DONE

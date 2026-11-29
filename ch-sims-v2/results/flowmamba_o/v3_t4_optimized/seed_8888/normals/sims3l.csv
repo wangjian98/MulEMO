@@ -1,0 +1,2 @@
+Model,Mult_acc_2,Mult_acc_2_weak,Mult_acc_3,Mult_acc_5,F1_score,MAE,Corr,R_squre,Loss
+flowmamba_o,"(np.float64(82.01), np.float64(0.0))","(np.float64(75.57), np.float64(0.0))","(np.float64(75.44), np.float64(0.0))","(np.float64(57.74), np.float64(0.0))","(np.float64(82.12), np.float64(0.0))","(np.float32(29.65), np.float32(0.0))","(np.float64(71.35), np.float64(0.0))","(np.float64(42.59), np.float64(0.0))","(np.float64(206.05), np.float64(0.0))"

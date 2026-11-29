@@ -1,0 +1,45 @@
+loaded train=2722 valid=647 test=1034 frames=frames
+vocab(auto)=25020
+[concat|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s0] ep0 loss=1.0221 valid_acc=0.5672 valid_f1=0.3729
+  [concat|ce|s0] ep10 loss=0.0734 valid_acc=0.7048 valid_f1=0.5284
+  [concat|ce|s0] ep20 loss=0.0069 valid_acc=0.7063 valid_f1=0.5512
+  [concat|ce|s0] ep30 loss=0.0032 valid_acc=0.7156 valid_f1=0.5969
+  [concat|ce|s0] ep40 loss=0.0014 valid_acc=0.7125 valid_f1=0.5547
+>>> concat|ce|s0 accsel acc=0.7099 f1=0.5309 | f1sel acc=0.6963 f1=0.5748 | calib acc=0.6963 f1=0.5756
+[concat|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s1] ep0 loss=1.0496 valid_acc=0.5348 valid_f1=0.2686
+  [concat|ce|s1] ep10 loss=0.0765 valid_acc=0.6646 valid_f1=0.5436
+  [concat|ce|s1] ep20 loss=0.0064 valid_acc=0.6878 valid_f1=0.5516
+  [concat|ce|s1] ep30 loss=0.0016 valid_acc=0.6955 valid_f1=0.5475
+  [concat|ce|s1] ep40 loss=0.0009 valid_acc=0.6862 valid_f1=0.5587
+>>> concat|ce|s1 accsel acc=0.6992 f1=0.5280 | f1sel acc=0.6876 f1=0.5560 | calib acc=0.6750 f1=0.5666
+[concat|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s2] ep0 loss=1.0395 valid_acc=0.5889 valid_f1=0.4117
+  [concat|ce|s2] ep10 loss=0.0776 valid_acc=0.6971 valid_f1=0.5147
+  [concat|ce|s2] ep20 loss=0.0035 valid_acc=0.6924 valid_f1=0.5186
+  [concat|ce|s2] ep30 loss=0.0022 valid_acc=0.6924 valid_f1=0.5395
+  [concat|ce|s2] ep40 loss=0.0024 valid_acc=0.6708 valid_f1=0.5124
+>>> concat|ce|s2 accsel acc=0.7012 f1=0.6000 | f1sel acc=0.7012 f1=0.6000 | calib acc=0.6867 f1=0.5874
+[concat|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s0] ep0 loss=1.2031 valid_acc=0.4791 valid_f1=0.3634
+  [concat|cw|s0] ep10 loss=0.0814 valid_acc=0.7002 valid_f1=0.5382
+  [concat|cw|s0] ep20 loss=0.0066 valid_acc=0.6832 valid_f1=0.5571
+  [concat|cw|s0] ep30 loss=0.0026 valid_acc=0.6986 valid_f1=0.5755
+  [concat|cw|s0] ep40 loss=0.0010 valid_acc=0.7125 valid_f1=0.5733
+>>> concat|cw|s0 accsel acc=0.7166 f1=0.5784 | f1sel acc=0.7012 f1=0.5881 | calib acc=0.7060 f1=0.5828
+[concat|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s1] ep0 loss=1.1955 valid_acc=0.5178 valid_f1=0.3805
+  [concat|cw|s1] ep10 loss=0.0847 valid_acc=0.6878 valid_f1=0.5571
+  [concat|cw|s1] ep20 loss=0.0058 valid_acc=0.6955 valid_f1=0.5455
+  [concat|cw|s1] ep30 loss=0.0016 valid_acc=0.6986 valid_f1=0.5543
+  [concat|cw|s1] ep40 loss=0.0009 valid_acc=0.6955 valid_f1=0.5579
+>>> concat|cw|s1 accsel acc=0.6934 f1=0.5423 | f1sel acc=0.6518 f1=0.5628 | calib acc=0.6702 f1=0.5621
+[concat|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s2] ep0 loss=1.1967 valid_acc=0.4915 valid_f1=0.3446
+  [concat|cw|s2] ep10 loss=0.0881 valid_acc=0.7032 valid_f1=0.5456
+  [concat|cw|s2] ep20 loss=0.0039 valid_acc=0.6893 valid_f1=0.5364
+  [concat|cw|s2] ep30 loss=0.0022 valid_acc=0.7002 valid_f1=0.5598
+  [concat|cw|s2] ep40 loss=0.0037 valid_acc=0.6584 valid_f1=0.5098
+>>> concat|cw|s2 accsel acc=0.6934 f1=0.5106 | f1sel acc=0.6209 f1=0.5568 | calib acc=0.6470 f1=0.5655
+saved -> /home/ubuntu/mulEMO/emo_out/u1_res_orig_concat.json

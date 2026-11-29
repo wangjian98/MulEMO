@@ -1,0 +1,45 @@
+loaded train=2722 valid=647 test=1034 frames=frames_pho
+vocab(auto)=392
+[cma|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|ce|s0] ep0 loss=1.0760 valid_acc=0.6105 valid_f1=0.4097
+  [cma|ce|s0] ep10 loss=0.0665 valid_acc=0.6677 valid_f1=0.5420
+  [cma|ce|s0] ep20 loss=0.0068 valid_acc=0.6584 valid_f1=0.5445
+  [cma|ce|s0] ep30 loss=0.0015 valid_acc=0.7032 valid_f1=0.5641
+  [cma|ce|s0] ep40 loss=0.0006 valid_acc=0.7079 valid_f1=0.5700
+>>> cma|ce|s0 accsel acc=0.6838 f1=0.4887 | f1sel acc=0.6876 f1=0.5384 | calib acc=0.6721 f1=0.5627
+[cma|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|ce|s1] ep0 loss=1.0682 valid_acc=0.6213 valid_f1=0.4293
+  [cma|ce|s1] ep10 loss=0.0865 valid_acc=0.6553 valid_f1=0.5264
+  [cma|ce|s1] ep20 loss=0.0057 valid_acc=0.6708 valid_f1=0.5291
+  [cma|ce|s1] ep30 loss=0.0019 valid_acc=0.6924 valid_f1=0.5231
+  [cma|ce|s1] ep40 loss=0.0007 valid_acc=0.6770 valid_f1=0.5211
+>>> cma|ce|s1 accsel acc=0.6905 f1=0.4887 | f1sel acc=0.6509 f1=0.5565 | calib acc=0.6586 f1=0.5539
+[cma|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|ce|s2] ep0 loss=1.0213 valid_acc=0.6167 valid_f1=0.4064
+  [cma|ce|s2] ep10 loss=0.0817 valid_acc=0.6862 valid_f1=0.5291
+  [cma|ce|s2] ep20 loss=0.0064 valid_acc=0.6832 valid_f1=0.5349
+  [cma|ce|s2] ep30 loss=0.0025 valid_acc=0.7032 valid_f1=0.5530
+  [cma|ce|s2] ep40 loss=0.0011 valid_acc=0.7079 valid_f1=0.5462
+>>> cma|ce|s2 accsel acc=0.7041 f1=0.5925 | f1sel acc=0.7002 f1=0.5746 | calib acc=0.6992 f1=0.5813
+[cma|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|cw|s0] ep0 loss=1.1960 valid_acc=0.5904 valid_f1=0.4023
+  [cma|cw|s0] ep10 loss=0.0789 valid_acc=0.6955 valid_f1=0.5735
+  [cma|cw|s0] ep20 loss=0.0085 valid_acc=0.6646 valid_f1=0.5258
+  [cma|cw|s0] ep30 loss=0.0018 valid_acc=0.6955 valid_f1=0.5553
+  [cma|cw|s0] ep40 loss=0.0007 valid_acc=0.7125 valid_f1=0.5654
+>>> cma|cw|s0 accsel acc=0.6847 f1=0.4947 | f1sel acc=0.6499 f1=0.5573 | calib acc=0.6789 f1=0.5721
+[cma|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|cw|s1] ep0 loss=1.2285 valid_acc=0.5332 valid_f1=0.4395
+  [cma|cw|s1] ep10 loss=0.0784 valid_acc=0.6785 valid_f1=0.5596
+  [cma|cw|s1] ep20 loss=0.0146 valid_acc=0.6940 valid_f1=0.5128
+  [cma|cw|s1] ep30 loss=0.0019 valid_acc=0.6816 valid_f1=0.5175
+  [cma|cw|s1] ep40 loss=0.0007 valid_acc=0.6816 valid_f1=0.5035
+>>> cma|cw|s1 accsel acc=0.6847 f1=0.5486 | f1sel acc=0.6025 f1=0.5310 | calib acc=0.6663 f1=0.5425
+[cma|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|cw|s2] ep0 loss=1.2108 valid_acc=0.5611 valid_f1=0.3930
+  [cma|cw|s2] ep10 loss=0.0845 valid_acc=0.6940 valid_f1=0.5191
+  [cma|cw|s2] ep20 loss=0.0046 valid_acc=0.7002 valid_f1=0.5480
+  [cma|cw|s2] ep30 loss=0.0028 valid_acc=0.7032 valid_f1=0.5704
+  [cma|cw|s2] ep40 loss=0.0010 valid_acc=0.6832 valid_f1=0.5444
+>>> cma|cw|s2 accsel acc=0.6867 f1=0.5469 | f1sel acc=0.6673 f1=0.5761 | calib acc=0.6489 f1=0.5693
+saved -> /home/ubuntu/mulEMO/emo_out/u1_res_pho_cma.json

@@ -1,0 +1,87 @@
+loaded train=2722 valid=647 test=1034 frames=frames
+vocab(auto)=25020
+[hemo|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s0] ep0 loss=1.0108 valid_acc=0.5997 valid_f1=0.3935
+  [hemo|ce|s0] ep10 loss=0.1375 valid_acc=0.6801 valid_f1=0.5442
+  [hemo|ce|s0] ep20 loss=0.0059 valid_acc=0.6832 valid_f1=0.5564
+  [hemo|ce|s0] ep30 loss=0.0032 valid_acc=0.6893 valid_f1=0.5423
+  [hemo|ce|s0] ep40 loss=0.0013 valid_acc=0.6909 valid_f1=0.5302
+>>> hemo|ce|s0 accsel acc=0.6992 f1=0.5279 | f1sel acc=0.6915 f1=0.5856 | calib acc=0.6277 f1=0.5604
+[hemo|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s1] ep0 loss=1.0313 valid_acc=0.5379 valid_f1=0.2844
+  [hemo|ce|s1] ep10 loss=0.1241 valid_acc=0.6924 valid_f1=0.5402
+  [hemo|ce|s1] ep20 loss=0.0080 valid_acc=0.7048 valid_f1=0.5188
+  [hemo|ce|s1] ep30 loss=0.0032 valid_acc=0.6909 valid_f1=0.5138
+  [hemo|ce|s1] ep40 loss=0.0013 valid_acc=0.6909 valid_f1=0.5148
+>>> hemo|ce|s1 accsel acc=0.6605 f1=0.5009 | f1sel acc=0.6509 f1=0.5282 | calib acc=0.6306 f1=0.5372
+[hemo|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s2] ep0 loss=1.0377 valid_acc=0.6043 valid_f1=0.4159
+  [hemo|ce|s2] ep10 loss=0.1459 valid_acc=0.6816 valid_f1=0.4942
+  [hemo|ce|s2] ep20 loss=0.0057 valid_acc=0.6785 valid_f1=0.4980
+  [hemo|ce|s2] ep30 loss=0.0031 valid_acc=0.6754 valid_f1=0.5107
+  [hemo|ce|s2] ep40 loss=0.0013 valid_acc=0.6816 valid_f1=0.5221
+>>> hemo|ce|s2 accsel acc=0.6731 f1=0.4725 | f1sel acc=0.6857 f1=0.5522 | calib acc=0.6393 f1=0.5466
+[concat|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s0] ep0 loss=1.0223 valid_acc=0.5641 valid_f1=0.3683
+  [concat|ce|s0] ep10 loss=0.1298 valid_acc=0.6955 valid_f1=0.5265
+  [concat|ce|s0] ep20 loss=0.0066 valid_acc=0.6785 valid_f1=0.5504
+  [concat|ce|s0] ep30 loss=0.0037 valid_acc=0.6986 valid_f1=0.5359
+  [concat|ce|s0] ep40 loss=0.0014 valid_acc=0.7032 valid_f1=0.5330
+>>> concat|ce|s0 accsel acc=0.6857 f1=0.5359 | f1sel acc=0.6615 f1=0.5626 | calib acc=0.6470 f1=0.5587
+[concat|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s1] ep0 loss=1.0555 valid_acc=0.5270 valid_f1=0.2575
+  [concat|ce|s1] ep10 loss=0.1275 valid_acc=0.6708 valid_f1=0.4970
+  [concat|ce|s1] ep20 loss=0.0088 valid_acc=0.6971 valid_f1=0.5326
+  [concat|ce|s1] ep30 loss=0.0028 valid_acc=0.6832 valid_f1=0.5086
+  [concat|ce|s1] ep40 loss=0.0013 valid_acc=0.6816 valid_f1=0.5080
+>>> concat|ce|s1 accsel acc=0.6838 f1=0.5358 | f1sel acc=0.6412 f1=0.5365 | calib acc=0.6364 f1=0.5561
+[concat|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s2] ep0 loss=1.0379 valid_acc=0.5595 valid_f1=0.3909
+  [concat|ce|s2] ep10 loss=0.1133 valid_acc=0.6723 valid_f1=0.4842
+  [concat|ce|s2] ep20 loss=0.0063 valid_acc=0.6847 valid_f1=0.5075
+  [concat|ce|s2] ep30 loss=0.0039 valid_acc=0.6816 valid_f1=0.5072
+  [concat|ce|s2] ep40 loss=0.0014 valid_acc=0.6646 valid_f1=0.5066
+>>> concat|ce|s2 accsel acc=0.6760 f1=0.5011 | f1sel acc=0.6470 f1=0.5699 | calib acc=0.6644 f1=0.5626
+[hemo|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s0] ep0 loss=1.1851 valid_acc=0.5750 valid_f1=0.4173
+  [hemo|cw|s0] ep10 loss=0.1720 valid_acc=0.6893 valid_f1=0.5374
+  [hemo|cw|s0] ep20 loss=0.0077 valid_acc=0.6723 valid_f1=0.5682
+  [hemo|cw|s0] ep30 loss=0.0034 valid_acc=0.6832 valid_f1=0.5364
+  [hemo|cw|s0] ep40 loss=0.0012 valid_acc=0.6893 valid_f1=0.5355
+>>> hemo|cw|s0 accsel acc=0.6770 f1=0.5230 | f1sel acc=0.6528 f1=0.5419 | calib acc=0.6199 f1=0.5337
+[hemo|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s1] ep0 loss=1.1846 valid_acc=0.5193 valid_f1=0.4073
+  [hemo|cw|s1] ep10 loss=0.1656 valid_acc=0.6584 valid_f1=0.5474
+  [hemo|cw|s1] ep20 loss=0.0081 valid_acc=0.6739 valid_f1=0.5178
+  [hemo|cw|s1] ep30 loss=0.0030 valid_acc=0.6862 valid_f1=0.5259
+  [hemo|cw|s1] ep40 loss=0.0014 valid_acc=0.6832 valid_f1=0.5156
+>>> hemo|cw|s1 accsel acc=0.6770 f1=0.5637 | f1sel acc=0.6683 f1=0.5473 | calib acc=0.6576 f1=0.5521
+[hemo|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s2] ep0 loss=1.1823 valid_acc=0.5657 valid_f1=0.3986
+  [hemo|cw|s2] ep10 loss=0.1839 valid_acc=0.6631 valid_f1=0.4805
+  [hemo|cw|s2] ep20 loss=0.0071 valid_acc=0.6770 valid_f1=0.4963
+  [hemo|cw|s2] ep30 loss=0.0037 valid_acc=0.6723 valid_f1=0.4936
+  [hemo|cw|s2] ep40 loss=0.0014 valid_acc=0.6631 valid_f1=0.4835
+>>> hemo|cw|s2 accsel acc=0.6721 f1=0.5016 | f1sel acc=0.5754 f1=0.5290 | calib acc=0.6044 f1=0.5506
+[concat|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s0] ep0 loss=1.2067 valid_acc=0.4930 valid_f1=0.3818
+  [concat|cw|s0] ep10 loss=0.1583 valid_acc=0.6723 valid_f1=0.4987
+  [concat|cw|s0] ep20 loss=0.0079 valid_acc=0.6321 valid_f1=0.5233
+  [concat|cw|s0] ep30 loss=0.0032 valid_acc=0.6801 valid_f1=0.5093
+  [concat|cw|s0] ep40 loss=0.0013 valid_acc=0.6785 valid_f1=0.4931
+>>> concat|cw|s0 accsel acc=0.6692 f1=0.5483 | f1sel acc=0.6402 f1=0.5736 | calib acc=0.6605 f1=0.5783
+[concat|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s1] ep0 loss=1.1972 valid_acc=0.4884 valid_f1=0.3576
+  [concat|cw|s1] ep10 loss=0.1411 valid_acc=0.6352 valid_f1=0.5142
+  [concat|cw|s1] ep20 loss=0.0117 valid_acc=0.6739 valid_f1=0.4992
+  [concat|cw|s1] ep30 loss=0.0030 valid_acc=0.6816 valid_f1=0.5290
+  [concat|cw|s1] ep40 loss=0.0015 valid_acc=0.6893 valid_f1=0.5282
+>>> concat|cw|s1 accsel acc=0.6925 f1=0.5689 | f1sel acc=0.6180 f1=0.5446 | calib acc=0.6625 f1=0.5768
+[concat|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s2] ep0 loss=1.1953 valid_acc=0.4590 valid_f1=0.3383
+  [concat|cw|s2] ep10 loss=0.1550 valid_acc=0.6584 valid_f1=0.5194
+  [concat|cw|s2] ep20 loss=0.0065 valid_acc=0.6631 valid_f1=0.4830
+  [concat|cw|s2] ep30 loss=0.0042 valid_acc=0.6677 valid_f1=0.5027
+  [concat|cw|s2] ep40 loss=0.0016 valid_acc=0.6708 valid_f1=0.5244
+>>> concat|cw|s2 accsel acc=0.6673 f1=0.5206 | f1sel acc=0.6112 f1=0.5598 | calib acc=0.6306 f1=0.5658
+saved -> /home/ubuntu/mulEMO/emo_out/u1_res_L28.json

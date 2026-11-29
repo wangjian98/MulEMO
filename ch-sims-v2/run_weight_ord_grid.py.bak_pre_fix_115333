@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""weight_ord grid search for FlowMamba-O"""
+import subprocess, time, os, shutil, re, csv as csv_mod, statistics, json
+
+CD = "/home/ubuntu/mulEMO/ch-sims-v2"
+PY = "/home/ubuntu/mulEMO/.venv/bin/python"
+CONFIG = CD + "/config/config_regression.py"
+CSV = CD + "/results/flowmamba_o/normals/sims3l.csv"
+
+SEEDS = [42, 123, 777]
+WEIGHT_ORD_VALUES = [0.1, 0.3, 0.5, 1.0, 2.0]
+
+shutil.copy(CONFIG, CONFIG + ".bak_lagrid")
+print("=" * 70)
+print("Backup done:", CONFIG + ".bak_lagrid")
+print("=" * 70)
+
+results = []
+for lam in WEIGHT_ORD_VALUES:
+    print()
+    print("=" * 70)
+    print(f"[weight_ord={lam}] START")
+    print("=" * 70)
+
+    # Modify config
+    with open(CONFIG) as f:
+        s = f.read()
+    # 用 string 替换更稳
+    pat = "'weight_ord': 0.5,"
+    new_pat = f"'weight_ord': {lam},"
+    if pat in s:
+        s = s.replace(pat, new_pat, 1)
+    else:
+        # Try other formats
+        m = re.search(r"'weight_ord':\s*([\d.]+)\s*,", s)
+        if m:
+            old_str = "'weight_ord': " + m.group(1) + ","
+            s = s.replace(old_str, new_pat, 1)
+        else:
+            print(f"FAIL: pattern not found")
+            continue
+    with open(CONFIG, 'w') as f:
+        f.write(s)
+
+    # Verify
+    test_proc = subprocess.run([PY, "-c", 
+        "import sys; sys.path.insert(0, '" + CD + "'); from config.config_regression import ConfigRegression; a=type('A',(),{'modelName':'flowmamba_o','datasetName':'sims3l'})(); cfg=ConfigRegression(a); print('weight_ord =', cfg.args.weight_ord)"
+    ], capture_output=True, text=True, timeout=30)
+    print(f"  Verify: {test_proc.stdout.strip()}")
+
+    # Reset csv (header only)
+    with open(CSV) as f:
+        header = f.readline()
+    with open(CSV, 'w') as f:
+        f.write(header)
+
+    # Run 3 seeds
+    cmd = [PY, "run.py",
+        "--modelName", "flowmamba_o",
+        "--datasetName", "sims3l",
+        "--train_mode", "regression",
+        "--seeds"] + [str(s) for s in SEEDS] + [
+        "--gpu_ids", "0",
+        "--model_save_dir", "results/models/flowmamba_o",
+        "--res_save_dir", "results/flowmamba_o"]
+
+    start_t = time.time()
+    proc = subprocess.run(cmd, cwd=CD, capture_output=True, text=True, timeout=1800)
+    elapsed = time.time() - start_t
+    print(f"  Done in {elapsed:.1f}s, rc={proc.returncode}")
+
+    # Parse csv
+    acc5_vals, mae_vals = [], []
+    with open(CSV) as f:
+        reader = csv_mod.reader(f)
+        next(reader)
+        for row in reader:
+            try:
+                m5 = re.search(r'np\.float\d+\(([\d.]+)\)', row[4])
+                m_m = re.search(r'np\.float\d+\(([\d.]+)\)', row[6])
+                if m5:
+                    acc5_vals.append(float(m5.group(1)))
+                if m_m:
+                    mae_vals.append(float(m_m.group(1)))
+            except Exception as e:
+                pass
+
+    if acc5_vals:
+        a5m = statistics.mean(acc5_vals)
+        a5s = statistics.stdev(acc5_vals) if len(acc5_vals) > 1 else 0
+        mam = statistics.mean(mae_vals)
+        mas = statistics.stdev(mae_vals) if len(mae_vals) > 1 else 0
+        print(f"  --> Acc-5: {a5m:.2f} +/- {a5s:.2f}  MAE: {mam:.4f} +/- {mas:.4f}")
+        results.append({"weight_ord": lam, "acc5_mean": a5m, "acc5_std": a5s,
+                        "mae_mean": mam, "mae_std": mas,
+                        "acc5_vals": acc5_vals, "mae_vals": mae_vals})
+
+# Restore config
+shutil.copy(CONFIG + ".bak_lagrid", CONFIG)
+print()
+print("=" * 70)
+print("Config restored")
+print("=" * 70)
+
+print()
+print("=" * 70)
+print("RESULTS TABLE")
+print("=" * 70)
+print(f"{'lambda':>8} | {'Acc-5 mean':>12} | {'Acc-5 std':>10} | {'MAE mean':>10} | {'MAE std':>10}")
+print("-" * 70)
+for r in results:
+    print(f"{r['weight_ord']:>8.2f} | {r['acc5_mean']:>12.2f} | {r['acc5_std']:>10.2f} | {r['mae_mean']:>10.4f} | {r['mae_std']:>10.4f}")
+if results:
+    best = max(results, key=lambda r: r["acc5_mean"])
+    print(f"\nBEST Acc-5: lambda={best['weight_ord']} -> {best['acc5_mean']:.2f}")
+    best_mae = min(results, key=lambda r: r["mae_mean"])
+    print(f"BEST MAE: lambda={best_mae['weight_ord']} -> {best_mae['mae_mean']:.4f}")
+
+with open(CD + "/results/flowmamba_o/weight_ord_grid.json", 'w') as f:
+    json.dump(results, f, indent=2)
+print(f"\nResults saved: results/flowmamba_o/weight_ord_grid.json")

@@ -1,0 +1,54 @@
+layers=[36, 48] sem=textppg text=bgeb d_text=768 head=attn_max train=2722 valid=647 test=1034
+vocab(auto)=25020
+[textppg|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+/home/ubuntu/mulEMO/train_ut.py:288: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"  [{args.sem}|{loss_kind}|s{seed}] ep{ep} loss={float(loss):.4f} "
+  [textppg|ce|s0] ep0 loss=0.8895 valid_acc=0.6955 valid_f1=0.4841
+  [textppg|ce|s0] ep10 loss=0.3810 valid_acc=0.7202 valid_f1=0.6108
+  [textppg|ce|s0] ep20 loss=0.0054 valid_acc=0.7141 valid_f1=0.5585
+  [textppg|ce|s0] ep30 loss=0.0053 valid_acc=0.7218 valid_f1=0.5680
+  [textppg|ce|s0] ep40 loss=0.0022 valid_acc=0.7202 valid_f1=0.5717
+  [textppg|ce|s0] ep49 loss=0.0029 valid_acc=0.7249 valid_f1=0.5858
+>>> layers=[36, 48]|sem=textppg|ce|s0 accsel acc=0.7515 f1=0.6005 | f1sel acc=0.6847 f1=0.5898 | calib acc=0.6905 f1=0.5930 cls1=0.3830
+[textppg|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [textppg|ce|s1] ep0 loss=0.6870 valid_acc=0.6476 valid_f1=0.4259
+  [textppg|ce|s1] ep10 loss=0.3976 valid_acc=0.6569 valid_f1=0.5379
+  [textppg|ce|s1] ep20 loss=0.0092 valid_acc=0.7233 valid_f1=0.5772
+  [textppg|ce|s1] ep30 loss=0.0079 valid_acc=0.6924 valid_f1=0.5679
+  [textppg|ce|s1] ep40 loss=0.0020 valid_acc=0.7110 valid_f1=0.5387
+  [textppg|ce|s1] ep49 loss=0.0017 valid_acc=0.7048 valid_f1=0.5587
+>>> layers=[36, 48]|sem=textppg|ce|s1 accsel acc=0.7379 f1=0.5674 | f1sel acc=0.7070 f1=0.5934 | calib acc=0.7166 f1=0.6007 cls1=0.2979
+[textppg|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [textppg|ce|s2] ep0 loss=0.8566 valid_acc=0.7002 valid_f1=0.4882
+  [textppg|ce|s2] ep10 loss=0.0943 valid_acc=0.7079 valid_f1=0.5842
+  [textppg|ce|s2] ep20 loss=0.0241 valid_acc=0.7125 valid_f1=0.6112
+  [textppg|ce|s2] ep30 loss=0.0060 valid_acc=0.7280 valid_f1=0.5950
+  [textppg|ce|s2] ep40 loss=0.0051 valid_acc=0.7141 valid_f1=0.5545
+  [textppg|ce|s2] ep49 loss=0.0023 valid_acc=0.7202 valid_f1=0.5850
+>>> layers=[36, 48]|sem=textppg|ce|s2 accsel acc=0.7495 f1=0.5847 | f1sel acc=0.7205 f1=0.5893 | calib acc=0.7147 f1=0.5884 cls1=0.2553
+[textppg|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [textppg|cw|s0] ep0 loss=1.1154 valid_acc=0.6832 valid_f1=0.4769
+  [textppg|cw|s0] ep10 loss=0.1170 valid_acc=0.6924 valid_f1=0.5284
+  [textppg|cw|s0] ep20 loss=0.0087 valid_acc=0.7249 valid_f1=0.6332
+  [textppg|cw|s0] ep30 loss=0.0057 valid_acc=0.7311 valid_f1=0.5872
+  [textppg|cw|s0] ep40 loss=0.0029 valid_acc=0.7141 valid_f1=0.5952
+  [textppg|cw|s0] ep49 loss=0.0041 valid_acc=0.7249 valid_f1=0.5994
+>>> layers=[36, 48]|sem=textppg|cw|s0 accsel acc=0.7447 f1=0.5758 | f1sel acc=0.6963 f1=0.5975 | calib acc=0.6934 f1=0.5955 cls1=0.4149
+[textppg|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [textppg|cw|s1] ep0 loss=1.0487 valid_acc=0.6182 valid_f1=0.3912
+  [textppg|cw|s1] ep10 loss=0.4905 valid_acc=0.6878 valid_f1=0.5329
+  [textppg|cw|s1] ep20 loss=0.0103 valid_acc=0.7172 valid_f1=0.5564
+  [textppg|cw|s1] ep30 loss=0.0048 valid_acc=0.7202 valid_f1=0.5935
+  [textppg|cw|s1] ep40 loss=0.0011 valid_acc=0.7156 valid_f1=0.5793
+  [textppg|cw|s1] ep49 loss=0.0013 valid_acc=0.7110 valid_f1=0.5860
+>>> layers=[36, 48]|sem=textppg|cw|s1 accsel acc=0.7292 f1=0.6049 | f1sel acc=0.7166 f1=0.5868 | calib acc=0.7108 f1=0.5852 cls1=0.2553
+[textppg|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [textppg|cw|s2] ep0 loss=1.1033 valid_acc=0.6306 valid_f1=0.4414
+  [textppg|cw|s2] ep10 loss=0.0927 valid_acc=0.6708 valid_f1=0.5138
+  [textppg|cw|s2] ep20 loss=0.0086 valid_acc=0.7032 valid_f1=0.5206
+  [textppg|cw|s2] ep30 loss=0.0040 valid_acc=0.7063 valid_f1=0.6014
+  [textppg|cw|s2] ep40 loss=0.0041 valid_acc=0.7249 valid_f1=0.5417
+  [textppg|cw|s2] ep49 loss=0.0035 valid_acc=0.7156 valid_f1=0.5673
+>>> layers=[36, 48]|sem=textppg|cw|s2 accsel acc=0.7311 f1=0.5965 | f1sel acc=0.7099 f1=0.6137 | calib acc=0.7215 f1=0.6242 cls1=0.4043
+saved -> /home/ubuntu/mulEMO/emo_out/ut_L36L48textppg.json

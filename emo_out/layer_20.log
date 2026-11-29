@@ -1,0 +1,16 @@
+loaded train=2722 valid=647 test=1034 frames=frames
+vocab(auto)=25020
+[hemo|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+Traceback (most recent call last):
+  File "/home/ubuntu/mulEMO/train_u1.py", line 291, in <module>
+    main()
+  File "/home/ubuntu/mulEMO/train_u1.py", line 285, in main
+    out.append(train_one(mode, loss_kind, tr, va, te, args, seed=s))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/mulEMO/train_u1.py", line 195, in train_one
+    memo, ids, lp, mask = E.collate(items, args.layer, args.maxt, True, rng)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/mulEMO/emo_core.py", line 64, in collate
+    h = it["hemo"][emo_layer]
+        ~~~~~~~~~~^^^^^^^^^^^
+KeyError: 20

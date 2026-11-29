@@ -37,3 +37,18 @@ ch-sims-v2/results/method_a_dryrun/
 /tmp/*.log
 /tmp/v*_ensemble*.log
 /tmp/v*_seed*.log
+
+# ---- 2026-11-29 清理补充：只入库代码与结论，不入库大数据与凭证 ----
+data/CHSims_unaligned_s.pkl
+data/raw/
+data/casia/*.wav
+data/pkl/
+data/pkl_hf_cache/
+models/
+venv_u1/
+.cos_creds
+emo_out/*.npz
+emo_out/*.npy
+ch-sims-v2/pretrained_model/
+ch-sims-v2/.git.thuiar_backup/
+ch-sims-v2/show/

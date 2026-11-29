@@ -1,0 +1,11 @@
+  [Split2] meta 过滤：7299 → 4633
+外部数据: n=4633 标签分布=[2881, 2, 1750]
+layers=[36, 48] text=bgeb(d=768) 主集 n=2722 外部=4633 extra_weight=0.2
+[ce|s0] w=[1.0, 1.0, 1.0]
+/home/ubuntu/mulEMO/train_ut3.py:288: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"  [{loss_kind}|s{seed}] ep{ep} loss={float(loss):.4f} "
+  [ce|s0] ep0 loss=0.8871 valid_acc=0.7017 valid_f1=0.4856
+  [ce|s0] ep10 loss=0.2705 valid_acc=0.7388 valid_f1=0.5251
+  [ce|s0] ep20 loss=0.0996 valid_acc=0.6847 valid_f1=0.5282
+  [ce|s0] ep30 loss=0.0558 valid_acc=0.7079 valid_f1=0.5785

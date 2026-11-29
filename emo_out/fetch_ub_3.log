@@ -1,0 +1,18 @@
+待处理 1540 条 (shard 3/4)
+已完成 1179 条（续跑）
+[100/1540] ok=100 fail=0 skip=0 384s eta=5532s
+[200/1540] ok=200 fail=0 skip=0 724s eta=4853s
+[300/1540] ok=300 fail=0 skip=0 1098s eta=4537s
+[400/1540] ok=400 fail=0 skip=0 1437s eta=4095s
+[500/1540] ok=500 fail=0 skip=0 1693s eta=3521s
+[600/1540] ok=600 fail=0 skip=0 1947s eta=3050s
+[700/1540] ok=700 fail=0 skip=0 2192s eta=2630s
+[800/1540] ok=800 fail=0 skip=0 2433s eta=2250s
+[900/1540] ok=900 fail=0 skip=0 2665s eta=1895s
+[1000/1540] ok=1000 fail=0 skip=0 2875s eta=1552s
+[1100/1540] ok=1100 fail=0 skip=0 3106s eta=1242s
+[1200/1540] ok=1200 fail=0 skip=0 3333s eta=944s
+[1300/1540] ok=1300 fail=0 skip=0 3588s eta=662s
+[1400/1540] ok=1400 fail=0 skip=0 3822s eta=382s
+[1500/1540] ok=1500 fail=0 skip=0 4058s eta=108s
+DONE ok=1540 fail=0 skip=0 in 4149s

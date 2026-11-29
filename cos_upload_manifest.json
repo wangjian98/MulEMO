@@ -1,0 +1,16 @@
+{
+ "bucket": "camera-1318226326",
+ "prefix": "mulEMO/raw/Raw",
+ "root": "/home/ubuntu/mulEMO/data/raw/Raw",
+ "local_count": 6245,
+ "local_bytes": 11906670389,
+ "remote_count": 6245,
+ "remote_bytes": 11906670389,
+ "only_local": [],
+ "only_remote": [],
+ "size_diff": {},
+ "md5_sample_ok": 50,
+ "md5_sample_total": 50,
+ "all_ok": true,
+ "verified_at": "2026-11-14 21:19:20"
+}

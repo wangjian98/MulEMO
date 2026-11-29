@@ -1,0 +1,53 @@
+layers=[48] sem=textonly text=bgeb d_text=768 head=attn_max train=2722 valid=647 test=1034
+[textonly|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+/home/ubuntu/mulEMO/train_ut.py:288: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"  [{args.sem}|{loss_kind}|s{seed}] ep{ep} loss={float(loss):.4f} "
+  [textonly|ce|s0] ep0 loss=0.9459 valid_acc=0.6924 valid_f1=0.4761
+  [textonly|ce|s0] ep10 loss=0.4288 valid_acc=0.6708 valid_f1=0.5223
+  [textonly|ce|s0] ep20 loss=0.0135 valid_acc=0.6924 valid_f1=0.5516
+  [textonly|ce|s0] ep30 loss=0.0069 valid_acc=0.6631 valid_f1=0.5269
+  [textonly|ce|s0] ep40 loss=0.0087 valid_acc=0.6754 valid_f1=0.5353
+  [textonly|ce|s0] ep49 loss=0.0060 valid_acc=0.6723 valid_f1=0.5274
+>>> layers=[48]|sem=textonly|ce|s0 accsel acc=0.7263 f1=0.5056 | f1sel acc=0.7031 f1=0.5464 | calib acc=0.7050 f1=0.5442 cls1=0.1064
+[textonly|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [textonly|ce|s1] ep0 loss=0.6971 valid_acc=0.6862 valid_f1=0.4697
+  [textonly|ce|s1] ep10 loss=0.4391 valid_acc=0.6445 valid_f1=0.5146
+  [textonly|ce|s1] ep20 loss=0.0386 valid_acc=0.6522 valid_f1=0.5339
+  [textonly|ce|s1] ep30 loss=0.0116 valid_acc=0.6553 valid_f1=0.5383
+  [textonly|ce|s1] ep40 loss=0.0074 valid_acc=0.6569 valid_f1=0.5256
+  [textonly|ce|s1] ep49 loss=0.0070 valid_acc=0.6491 valid_f1=0.5091
+>>> layers=[48]|sem=textonly|ce|s1 accsel acc=0.7273 f1=0.5378 | f1sel acc=0.7041 f1=0.5538 | calib acc=0.7031 f1=0.5599 cls1=0.1596
+[textonly|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [textonly|ce|s2] ep0 loss=0.9028 valid_acc=0.6955 valid_f1=0.4761
+  [textonly|ce|s2] ep10 loss=0.2474 valid_acc=0.6662 valid_f1=0.5198
+  [textonly|ce|s2] ep20 loss=0.0235 valid_acc=0.6491 valid_f1=0.4861
+  [textonly|ce|s2] ep30 loss=0.0667 valid_acc=0.6662 valid_f1=0.5301
+  [textonly|ce|s2] ep40 loss=0.0061 valid_acc=0.6615 valid_f1=0.5297
+  [textonly|ce|s2] ep49 loss=0.0051 valid_acc=0.6615 valid_f1=0.5290
+>>> layers=[48]|sem=textonly|ce|s2 accsel acc=0.7215 f1=0.5160 | f1sel acc=0.7002 f1=0.5446 | calib acc=0.6983 f1=0.5392 cls1=0.1064
+[textonly|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [textonly|cw|s0] ep0 loss=1.1508 valid_acc=0.6801 valid_f1=0.5095
+  [textonly|cw|s0] ep10 loss=0.6096 valid_acc=0.6739 valid_f1=0.5396
+  [textonly|cw|s0] ep20 loss=0.0215 valid_acc=0.6723 valid_f1=0.5448
+  [textonly|cw|s0] ep30 loss=0.0126 valid_acc=0.6662 valid_f1=0.5365
+  [textonly|cw|s0] ep40 loss=0.0094 valid_acc=0.6662 valid_f1=0.5442
+  [textonly|cw|s0] ep49 loss=0.0065 valid_acc=0.6739 valid_f1=0.5547
+>>> layers=[48]|sem=textonly|cw|s0 accsel acc=0.7234 f1=0.5354 | f1sel acc=0.6847 f1=0.5649 | calib acc=0.6625 f1=0.5557 cls1=0.2979
+[textonly|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [textonly|cw|s1] ep0 loss=1.0042 valid_acc=0.6986 valid_f1=0.4860
+  [textonly|cw|s1] ep10 loss=0.5197 valid_acc=0.6461 valid_f1=0.5341
+  [textonly|cw|s1] ep20 loss=0.3921 valid_acc=0.6461 valid_f1=0.5041
+  [textonly|cw|s1] ep30 loss=0.0164 valid_acc=0.6631 valid_f1=0.5406
+  [textonly|cw|s1] ep40 loss=0.1689 valid_acc=0.6754 valid_f1=0.5444
+  [textonly|cw|s1] ep49 loss=0.0079 valid_acc=0.6692 valid_f1=0.5401
+>>> layers=[48]|sem=textonly|cw|s1 accsel acc=0.7108 f1=0.5011 | f1sel acc=0.6692 f1=0.5797 | calib acc=0.6731 f1=0.5775 cls1=0.3830
+[textonly|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [textonly|cw|s2] ep0 loss=1.1198 valid_acc=0.6971 valid_f1=0.4859
+  [textonly|cw|s2] ep10 loss=0.7778 valid_acc=0.6754 valid_f1=0.5668
+  [textonly|cw|s2] ep20 loss=0.0290 valid_acc=0.6538 valid_f1=0.5213
+  [textonly|cw|s2] ep30 loss=0.0073 valid_acc=0.6816 valid_f1=0.5531
+  [textonly|cw|s2] ep40 loss=0.0058 valid_acc=0.6692 valid_f1=0.5493
+  [textonly|cw|s2] ep49 loss=0.0062 valid_acc=0.6692 valid_f1=0.5527
+>>> layers=[48]|sem=textonly|cw|s2 accsel acc=0.7060 f1=0.5558 | f1sel acc=0.7060 f1=0.5558 | calib acc=0.6944 f1=0.5442 cls1=0.1383
+saved -> /home/ubuntu/mulEMO/emo_out/ut_textonly.json

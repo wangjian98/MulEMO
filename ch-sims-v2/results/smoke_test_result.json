@@ -1,0 +1,35 @@
+{
+  "device": "Tesla T4",
+  "gpu_mem_total_gb": 15.36,
+  "torch_version": "2.13.0+cu130",
+  "cuda_version": "13.0",
+  "mamba_ssm_status": "fallback",
+  "mamba_ssm_note": "CUDA 12.0 vs torch 2.13 cu130 mismatch → compilation failed → fallback to mamba_pure_pytorch/BiLSTM",
+  "config": {
+    "batch_size_physical": 8,
+    "accum_steps": 4,
+    "effective_batch": 32,
+    "use_raw_sequence": false,
+    "use_grad_checkpoint": true,
+    "amp_fp16": true
+  },
+  "smoke_test": {
+    "num_batches": 20,
+    "avg_loss": 1.6521,
+    "final_loss": 1.506,
+    "first_loss": 1.7758,
+    "loss_trend": "decreasing",
+    "time_per_batch_ms": 278.8,
+    "max_gpu_mem_gb": 0.61,
+    "gpu_mem_pct": 4.0,
+    "t4_compatible": true,
+    "est_epoch_time_min": 1.6,
+    "est_100epoch_time_days": 0.11
+  },
+  "plan_reference": {
+    "plan": "FlowMamba-O T4 优化方案 v2 §1.4/1.5",
+    "spec_batch_physical": 8,
+    "spec_batch_effective": 32,
+    "spec_amp_fp16": true
+  }
+}

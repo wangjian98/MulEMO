@@ -1,0 +1,54 @@
+layers=[48] sem=ppg head=attn_max frames=frames train=2722 valid=647 test=1034
+vocab(auto)=25020
+[ppg|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+/home/ubuntu/mulEMO/train_u1v2.py:258: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"  [{args.sem}|{loss_kind}|s{seed}] ep{ep} loss={float(loss):.4f} "
+  [ppg|ce|s0] ep0 loss=1.0285 valid_acc=0.5502 valid_f1=0.2981
+  [ppg|ce|s0] ep10 loss=0.3072 valid_acc=0.6352 valid_f1=0.5237
+  [ppg|ce|s0] ep20 loss=0.2773 valid_acc=0.6723 valid_f1=0.5716
+  [ppg|ce|s0] ep30 loss=0.0519 valid_acc=0.7125 valid_f1=0.5622
+  [ppg|ce|s0] ep40 loss=0.0021 valid_acc=0.6955 valid_f1=0.5582
+  [ppg|ce|s0] ep49 loss=0.0039 valid_acc=0.6893 valid_f1=0.5520
+>>> layers=[48]|sem=ppg|ce|s0 accsel acc=0.7050 f1=0.4900 | f1sel acc=0.6750 f1=0.5576 | calib acc=0.6741 f1=0.5510 cls1=0.2128
+[ppg|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [ppg|ce|s1] ep0 loss=0.8676 valid_acc=0.5162 valid_f1=0.2270
+  [ppg|ce|s1] ep10 loss=0.3017 valid_acc=0.6615 valid_f1=0.5253
+  [ppg|ce|s1] ep20 loss=0.0456 valid_acc=0.6847 valid_f1=0.5130
+  [ppg|ce|s1] ep30 loss=0.0041 valid_acc=0.6569 valid_f1=0.4801
+  [ppg|ce|s1] ep40 loss=0.0017 valid_acc=0.6878 valid_f1=0.5307
+  [ppg|ce|s1] ep49 loss=0.0025 valid_acc=0.6677 valid_f1=0.5246
+>>> layers=[48]|sem=ppg|ce|s1 accsel acc=0.6954 f1=0.4832 | f1sel acc=0.7041 f1=0.5536 | calib acc=0.6779 f1=0.5852 cls1=0.3936
+[ppg|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [ppg|ce|s2] ep0 loss=1.0766 valid_acc=0.5935 valid_f1=0.4071
+  [ppg|ce|s2] ep10 loss=0.2157 valid_acc=0.6692 valid_f1=0.5186
+  [ppg|ce|s2] ep20 loss=0.9592 valid_acc=0.6801 valid_f1=0.5265
+  [ppg|ce|s2] ep30 loss=0.0068 valid_acc=0.6538 valid_f1=0.5519
+  [ppg|ce|s2] ep40 loss=0.0040 valid_acc=0.6862 valid_f1=0.5285
+  [ppg|ce|s2] ep49 loss=0.0026 valid_acc=0.6893 valid_f1=0.5533
+>>> layers=[48]|sem=ppg|ce|s2 accsel acc=0.6963 f1=0.4852 | f1sel acc=0.6857 f1=0.5720 | calib acc=0.6905 f1=0.5767 cls1=0.2872
+[ppg|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s0] ep0 loss=1.1974 valid_acc=0.5796 valid_f1=0.4030
+  [ppg|cw|s0] ep10 loss=0.3976 valid_acc=0.7002 valid_f1=0.5588
+  [ppg|cw|s0] ep20 loss=0.0089 valid_acc=0.6770 valid_f1=0.5245
+  [ppg|cw|s0] ep30 loss=0.0064 valid_acc=0.6662 valid_f1=0.5615
+  [ppg|cw|s0] ep40 loss=0.0038 valid_acc=0.6754 valid_f1=0.5217
+  [ppg|cw|s0] ep49 loss=0.0035 valid_acc=0.6832 valid_f1=0.5357
+>>> layers=[48]|sem=ppg|cw|s0 accsel acc=0.6905 f1=0.5805 | f1sel acc=0.6538 f1=0.5711 | calib acc=0.6721 f1=0.5830 cls1=0.3936
+[ppg|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s1] ep0 loss=1.1624 valid_acc=0.5255 valid_f1=0.2527
+  [ppg|cw|s1] ep10 loss=0.1575 valid_acc=0.7002 valid_f1=0.5658
+  [ppg|cw|s1] ep20 loss=0.7130 valid_acc=0.6878 valid_f1=0.5271
+  [ppg|cw|s1] ep30 loss=0.0046 valid_acc=0.6847 valid_f1=0.5349
+  [ppg|cw|s1] ep40 loss=0.0012 valid_acc=0.6924 valid_f1=0.5407
+  [ppg|cw|s1] ep49 loss=0.0013 valid_acc=0.7048 valid_f1=0.5413
+>>> layers=[48]|sem=ppg|cw|s1 accsel acc=0.6896 f1=0.5241 | f1sel acc=0.6586 f1=0.5675 | calib acc=0.6799 f1=0.5703 cls1=0.2872
+[ppg|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s2] ep0 loss=1.2363 valid_acc=0.4219 valid_f1=0.2423
+  [ppg|cw|s2] ep10 loss=0.2156 valid_acc=0.6924 valid_f1=0.5535
+  [ppg|cw|s2] ep20 loss=0.2283 valid_acc=0.6770 valid_f1=0.4826
+  [ppg|cw|s2] ep30 loss=0.0068 valid_acc=0.6955 valid_f1=0.5729
+  [ppg|cw|s2] ep40 loss=0.0045 valid_acc=0.6862 valid_f1=0.5402
+  [ppg|cw|s2] ep49 loss=0.0040 valid_acc=0.6924 valid_f1=0.5717
+>>> layers=[48]|sem=ppg|cw|s2 accsel acc=0.6847 f1=0.5534 | f1sel acc=0.6576 f1=0.5748 | calib acc=0.6789 f1=0.5924 cls1=0.4468
+saved -> /home/ubuntu/mulEMO/emo_out/u1v2_L48ppg.json

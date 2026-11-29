@@ -1,0 +1,171 @@
+loaded train=2722 valid=647 test=1034 frames=frames
+vocab(auto)=25020
+[hemo|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s0] ep0 loss=1.0311 valid_acc=0.5672 valid_f1=0.3437
+  [hemo|ce|s0] ep10 loss=0.1811 valid_acc=0.6430 valid_f1=0.4375
+  [hemo|ce|s0] ep20 loss=0.0085 valid_acc=0.6476 valid_f1=0.5051
+  [hemo|ce|s0] ep30 loss=0.0050 valid_acc=0.6522 valid_f1=0.5071
+  [hemo|ce|s0] ep40 loss=0.0020 valid_acc=0.6569 valid_f1=0.4755
+>>> hemo|ce|s0 accsel acc=0.6518 f1=0.5041 | f1sel acc=0.6383 f1=0.5358 | calib acc=0.6199 f1=0.5351
+[hemo|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s1] ep0 loss=1.0516 valid_acc=0.5363 valid_f1=0.2651
+  [hemo|ce|s1] ep10 loss=0.1796 valid_acc=0.6244 valid_f1=0.4574
+  [hemo|ce|s1] ep20 loss=0.0096 valid_acc=0.6646 valid_f1=0.5030
+  [hemo|ce|s1] ep30 loss=0.0044 valid_acc=0.6631 valid_f1=0.5070
+  [hemo|ce|s1] ep40 loss=0.0021 valid_acc=0.6754 valid_f1=0.5169
+>>> hemo|ce|s1 accsel acc=0.6470 f1=0.4906 | f1sel acc=0.6499 f1=0.5306 | calib acc=0.5832 f1=0.5097
+[hemo|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|ce|s2] ep0 loss=1.0749 valid_acc=0.5332 valid_f1=0.3283
+  [hemo|ce|s2] ep10 loss=0.1927 valid_acc=0.6692 valid_f1=0.4617
+  [hemo|ce|s2] ep20 loss=0.0113 valid_acc=0.6569 valid_f1=0.4920
+  [hemo|ce|s2] ep30 loss=0.0058 valid_acc=0.6491 valid_f1=0.5110
+  [hemo|ce|s2] ep40 loss=0.0023 valid_acc=0.6615 valid_f1=0.5039
+>>> hemo|ce|s2 accsel acc=0.6586 f1=0.4648 | f1sel acc=0.6364 f1=0.5267 | calib acc=0.5880 f1=0.5171
+[ppg|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|ce|s0] ep0 loss=1.0324 valid_acc=0.5039 valid_f1=0.3004
+  [ppg|ce|s0] ep10 loss=0.6881 valid_acc=0.6074 valid_f1=0.4145
+  [ppg|ce|s0] ep20 loss=0.4315 valid_acc=0.5100 valid_f1=0.3965
+  [ppg|ce|s0] ep30 loss=0.2838 valid_acc=0.5348 valid_f1=0.3998
+  [ppg|ce|s0] ep40 loss=0.2212 valid_acc=0.5440 valid_f1=0.4064
+>>> ppg|ce|s0 accsel acc=0.6112 f1=0.4242 | f1sel acc=0.5832 f1=0.4316 | calib acc=0.5484 f1=0.4538
+[ppg|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|ce|s1] ep0 loss=1.1244 valid_acc=0.5039 valid_f1=0.2778
+  [ppg|ce|s1] ep10 loss=0.6913 valid_acc=0.5796 valid_f1=0.4413
+  [ppg|ce|s1] ep20 loss=0.4363 valid_acc=0.5858 valid_f1=0.4624
+  [ppg|ce|s1] ep30 loss=0.2792 valid_acc=0.5734 valid_f1=0.4267
+  [ppg|ce|s1] ep40 loss=0.2294 valid_acc=0.5626 valid_f1=0.4206
+>>> ppg|ce|s1 accsel acc=0.6141 f1=0.4389 | f1sel acc=0.5996 f1=0.4642 | calib acc=0.5638 f1=0.4621
+[ppg|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|ce|s2] ep0 loss=1.0945 valid_acc=0.4683 valid_f1=0.3108
+  [ppg|ce|s2] ep10 loss=0.7158 valid_acc=0.5672 valid_f1=0.3970
+  [ppg|ce|s2] ep20 loss=0.4356 valid_acc=0.5966 valid_f1=0.4355
+  [ppg|ce|s2] ep30 loss=0.3062 valid_acc=0.6121 valid_f1=0.4549
+  [ppg|ce|s2] ep40 loss=0.2366 valid_acc=0.6028 valid_f1=0.4689
+>>> ppg|ce|s2 accsel acc=0.5803 f1=0.4342 | f1sel acc=0.5600 f1=0.4456 | calib acc=0.5455 f1=0.4587
+[concat|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s0] ep0 loss=1.0255 valid_acc=0.5348 valid_f1=0.3340
+  [concat|ce|s0] ep10 loss=0.1576 valid_acc=0.6491 valid_f1=0.4830
+  [concat|ce|s0] ep20 loss=0.0095 valid_acc=0.6538 valid_f1=0.5143
+  [concat|ce|s0] ep30 loss=0.0045 valid_acc=0.6631 valid_f1=0.5017
+  [concat|ce|s0] ep40 loss=0.0021 valid_acc=0.6662 valid_f1=0.5048
+>>> concat|ce|s0 accsel acc=0.6576 f1=0.4791 | f1sel acc=0.6296 f1=0.5231 | calib acc=0.6364 f1=0.5296
+[concat|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s1] ep0 loss=1.0700 valid_acc=0.5178 valid_f1=0.2441
+  [concat|ce|s1] ep10 loss=0.1532 valid_acc=0.6229 valid_f1=0.4902
+  [concat|ce|s1] ep20 loss=0.0097 valid_acc=0.6522 valid_f1=0.4838
+  [concat|ce|s1] ep30 loss=0.0045 valid_acc=0.6553 valid_f1=0.4969
+  [concat|ce|s1] ep40 loss=0.0022 valid_acc=0.6538 valid_f1=0.4814
+>>> concat|ce|s1 accsel acc=0.6634 f1=0.4936 | f1sel acc=0.6315 f1=0.5076 | calib acc=0.6074 f1=0.5149
+[concat|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|ce|s2] ep0 loss=1.0426 valid_acc=0.5440 valid_f1=0.3769
+  [concat|ce|s2] ep10 loss=0.1580 valid_acc=0.6569 valid_f1=0.4787
+  [concat|ce|s2] ep20 loss=0.0089 valid_acc=0.6878 valid_f1=0.5213
+  [concat|ce|s2] ep30 loss=0.0040 valid_acc=0.6538 valid_f1=0.5229
+  [concat|ce|s2] ep40 loss=0.0033 valid_acc=0.6584 valid_f1=0.5105
+>>> concat|ce|s2 accsel acc=0.6760 f1=0.5577 | f1sel acc=0.6731 f1=0.5510 | calib acc=0.6228 f1=0.5494
+[cma|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|ce|s0] ep0 loss=1.1021 valid_acc=0.5889 valid_f1=0.4060
+  [cma|ce|s0] ep10 loss=0.1074 valid_acc=0.6553 valid_f1=0.4919
+  [cma|ce|s0] ep20 loss=0.0159 valid_acc=0.6321 valid_f1=0.5001
+  [cma|ce|s0] ep30 loss=0.0048 valid_acc=0.6646 valid_f1=0.5120
+  [cma|ce|s0] ep40 loss=0.0014 valid_acc=0.6584 valid_f1=0.4922
+>>> cma|ce|s0 accsel acc=0.6402 f1=0.4859 | f1sel acc=0.5996 f1=0.5033 | calib acc=0.6093 f1=0.5019
+[cma|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|ce|s1] ep0 loss=1.0393 valid_acc=0.5966 valid_f1=0.4105
+  [cma|ce|s1] ep10 loss=0.1124 valid_acc=0.5827 valid_f1=0.4346
+  [cma|ce|s1] ep20 loss=0.0174 valid_acc=0.6306 valid_f1=0.4538
+  [cma|ce|s1] ep30 loss=0.0040 valid_acc=0.6491 valid_f1=0.4781
+  [cma|ce|s1] ep40 loss=0.0014 valid_acc=0.6584 valid_f1=0.4912
+>>> cma|ce|s1 accsel acc=0.6547 f1=0.4755 | f1sel acc=0.6393 f1=0.5099 | calib acc=0.6393 f1=0.5267
+[cma|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|ce|s2] ep0 loss=1.0224 valid_acc=0.5873 valid_f1=0.3809
+  [cma|ce|s2] ep10 loss=0.1195 valid_acc=0.6352 valid_f1=0.5074
+  [cma|ce|s2] ep20 loss=0.0217 valid_acc=0.6646 valid_f1=0.4855
+  [cma|ce|s2] ep30 loss=0.0049 valid_acc=0.6553 valid_f1=0.5494
+  [cma|ce|s2] ep40 loss=0.0016 valid_acc=0.6631 valid_f1=0.5149
+>>> cma|ce|s2 accsel acc=0.6499 f1=0.4789 | f1sel acc=0.6518 f1=0.5188 | calib acc=0.6451 f1=0.5103
+[hemo|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s0] ep0 loss=1.1970 valid_acc=0.5425 valid_f1=0.3900
+  [hemo|cw|s0] ep10 loss=0.2140 valid_acc=0.6476 valid_f1=0.4957
+  [hemo|cw|s0] ep20 loss=0.0095 valid_acc=0.6430 valid_f1=0.5106
+  [hemo|cw|s0] ep30 loss=0.0052 valid_acc=0.6476 valid_f1=0.5130
+  [hemo|cw|s0] ep40 loss=0.0024 valid_acc=0.6507 valid_f1=0.5006
+>>> hemo|cw|s0 accsel acc=0.6586 f1=0.5249 | f1sel acc=0.6499 f1=0.5485 | calib acc=0.6383 f1=0.5416
+[hemo|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s1] ep0 loss=1.1956 valid_acc=0.4652 valid_f1=0.3693
+  [hemo|cw|s1] ep10 loss=0.2259 valid_acc=0.6399 valid_f1=0.5043
+  [hemo|cw|s1] ep20 loss=0.0102 valid_acc=0.6476 valid_f1=0.4827
+  [hemo|cw|s1] ep30 loss=0.0047 valid_acc=0.6445 valid_f1=0.5067
+  [hemo|cw|s1] ep40 loss=0.0022 valid_acc=0.6476 valid_f1=0.4827
+>>> hemo|cw|s1 accsel acc=0.6296 f1=0.4827 | f1sel acc=0.6238 f1=0.5119 | calib acc=0.5406 f1=0.4887
+[hemo|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [hemo|cw|s2] ep0 loss=1.2013 valid_acc=0.4884 valid_f1=0.3514
+  [hemo|cw|s2] ep10 loss=0.2309 valid_acc=0.6213 valid_f1=0.4804
+  [hemo|cw|s2] ep20 loss=0.0127 valid_acc=0.6491 valid_f1=0.4800
+  [hemo|cw|s2] ep30 loss=0.0067 valid_acc=0.6151 valid_f1=0.4784
+  [hemo|cw|s2] ep40 loss=0.0026 valid_acc=0.6306 valid_f1=0.4752
+>>> hemo|cw|s2 accsel acc=0.6451 f1=0.4965 | f1sel acc=0.5309 f1=0.4805 | calib acc=0.5957 f1=0.5308
+[ppg|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s0] ep0 loss=1.1933 valid_acc=0.4513 valid_f1=0.3463
+  [ppg|cw|s0] ep10 loss=0.8434 valid_acc=0.5750 valid_f1=0.4485
+  [ppg|cw|s0] ep20 loss=0.5054 valid_acc=0.4807 valid_f1=0.3991
+  [ppg|cw|s0] ep30 loss=0.3091 valid_acc=0.5440 valid_f1=0.4305
+  [ppg|cw|s0] ep40 loss=0.2237 valid_acc=0.5533 valid_f1=0.4374
+>>> ppg|cw|s0 accsel acc=0.5803 f1=0.4481 | f1sel acc=0.5261 f1=0.4450 | calib acc=0.5300 f1=0.4459
+[ppg|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s1] ep0 loss=1.2205 valid_acc=0.3879 valid_f1=0.3333
+  [ppg|cw|s1] ep10 loss=0.8351 valid_acc=0.4560 valid_f1=0.4288
+  [ppg|cw|s1] ep20 loss=0.5146 valid_acc=0.5487 valid_f1=0.4563
+  [ppg|cw|s1] ep30 loss=0.3097 valid_acc=0.5549 valid_f1=0.4514
+  [ppg|cw|s1] ep40 loss=0.2468 valid_acc=0.5549 valid_f1=0.4285
+>>> ppg|cw|s1 accsel acc=0.6083 f1=0.4665 | f1sel acc=0.5590 f1=0.4742 | calib acc=0.5861 f1=0.4700
+[ppg|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [ppg|cw|s2] ep0 loss=1.2116 valid_acc=0.4019 valid_f1=0.3095
+  [ppg|cw|s2] ep10 loss=0.8874 valid_acc=0.5549 valid_f1=0.4387
+  [ppg|cw|s2] ep20 loss=0.5071 valid_acc=0.5827 valid_f1=0.4543
+  [ppg|cw|s2] ep30 loss=0.3366 valid_acc=0.5533 valid_f1=0.4370
+  [ppg|cw|s2] ep40 loss=0.2541 valid_acc=0.5518 valid_f1=0.4349
+>>> ppg|cw|s2 accsel acc=0.5793 f1=0.4565 | f1sel acc=0.5000 f1=0.4388 | calib acc=0.5058 f1=0.4452
+[concat|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s0] ep0 loss=1.2088 valid_acc=0.4606 valid_f1=0.3836
+  [concat|cw|s0] ep10 loss=0.1932 valid_acc=0.6538 valid_f1=0.4958
+  [concat|cw|s0] ep20 loss=0.0095 valid_acc=0.6600 valid_f1=0.5415
+  [concat|cw|s0] ep30 loss=0.0060 valid_acc=0.6461 valid_f1=0.4924
+  [concat|cw|s0] ep40 loss=0.0021 valid_acc=0.6600 valid_f1=0.5016
+>>> concat|cw|s0 accsel acc=0.6538 f1=0.5401 | f1sel acc=0.5783 f1=0.5126 | calib acc=0.5783 f1=0.5161
+[concat|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s1] ep0 loss=1.1990 valid_acc=0.4730 valid_f1=0.3577
+  [concat|cw|s1] ep10 loss=0.1876 valid_acc=0.6383 valid_f1=0.5066
+  [concat|cw|s1] ep20 loss=0.0110 valid_acc=0.6461 valid_f1=0.4670
+  [concat|cw|s1] ep30 loss=0.0041 valid_acc=0.6430 valid_f1=0.4921
+  [concat|cw|s1] ep40 loss=0.0023 valid_acc=0.6538 valid_f1=0.4809
+>>> concat|cw|s1 accsel acc=0.6557 f1=0.4921 | f1sel acc=0.6451 f1=0.5551 | calib acc=0.5967 f1=0.5315
+[concat|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [concat|cw|s2] ep0 loss=1.1990 valid_acc=0.4668 valid_f1=0.3598
+  [concat|cw|s2] ep10 loss=0.1889 valid_acc=0.6522 valid_f1=0.5221
+  [concat|cw|s2] ep20 loss=0.0105 valid_acc=0.6739 valid_f1=0.5240
+  [concat|cw|s2] ep30 loss=0.0052 valid_acc=0.6476 valid_f1=0.5193
+  [concat|cw|s2] ep40 loss=0.0028 valid_acc=0.6615 valid_f1=0.5130
+>>> concat|cw|s2 accsel acc=0.6596 f1=0.5366 | f1sel acc=0.6499 f1=0.5430 | calib acc=0.6064 f1=0.5280
+[cma|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|cw|s0] ep0 loss=1.2165 valid_acc=0.5580 valid_f1=0.4245
+  [cma|cw|s0] ep10 loss=0.1419 valid_acc=0.6507 valid_f1=0.5124
+  [cma|cw|s0] ep20 loss=0.0177 valid_acc=0.6414 valid_f1=0.5274
+  [cma|cw|s0] ep30 loss=0.0037 valid_acc=0.6739 valid_f1=0.5336
+  [cma|cw|s0] ep40 loss=0.0015 valid_acc=0.6739 valid_f1=0.5122
+>>> cma|cw|s0 accsel acc=0.6576 f1=0.5162 | f1sel acc=0.6344 f1=0.5246 | calib acc=0.6431 f1=0.5306
+[cma|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|cw|s1] ep0 loss=1.2060 valid_acc=0.5518 valid_f1=0.3988
+  [cma|cw|s1] ep10 loss=0.1255 valid_acc=0.6213 valid_f1=0.5028
+  [cma|cw|s1] ep20 loss=0.0201 valid_acc=0.6569 valid_f1=0.5048
+  [cma|cw|s1] ep30 loss=0.0043 valid_acc=0.6491 valid_f1=0.5133
+  [cma|cw|s1] ep40 loss=0.0017 valid_acc=0.6553 valid_f1=0.4883
+>>> cma|cw|s1 accsel acc=0.6499 f1=0.4935 | f1sel acc=0.5870 f1=0.5098 | calib acc=0.6054 f1=0.5127
+[cma|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [cma|cw|s2] ep0 loss=1.1919 valid_acc=0.5317 valid_f1=0.3997
+  [cma|cw|s2] ep10 loss=0.1385 valid_acc=0.6198 valid_f1=0.4769
+  [cma|cw|s2] ep20 loss=0.0133 valid_acc=0.6383 valid_f1=0.4667
+  [cma|cw|s2] ep30 loss=0.0038 valid_acc=0.6151 valid_f1=0.4679
+  [cma|cw|s2] ep40 loss=0.0016 valid_acc=0.6337 valid_f1=0.4704
+>>> cma|cw|s2 accsel acc=0.6654 f1=0.4891 | f1sel acc=0.5290 f1=0.4854 | calib acc=0.5338 f1=0.4391
+saved -> /home/ubuntu/mulEMO/emo_out/u1_res_l12.json

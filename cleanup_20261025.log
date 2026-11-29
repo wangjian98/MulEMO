@@ -1,0 +1,108 @@
+=== 清理开始  2026-10-25 10:22:31  ===
+--- U1 方法（代码+产物）---
+-rw-r--r-- 1 ubuntu ubuntu 15K Oct 24 22:08 train_cma.py
+-rw-r--r-- 1 ubuntu ubuntu 14K Oct 24 09:07 train_cma.py.bak-20261024
+-rw-r--r-- 1 ubuntu ubuntu 17K Oct 24 15:39 finetune_u1.py
+-rw-r--r-- 1 ubuntu ubuntu 8K Oct 24 09:14 dump_frames_pho.py
+-rw-r--r-- 1 ubuntu ubuntu 5K Oct 24 00:43 make_report.py
+-rw-r--r-- 1 ubuntu ubuntu 5K Oct 24 16:19 make_report_ft.py
+-rw-r--r-- 1 ubuntu ubuntu 9K Oct 24 09:42 make_report_pho.py
+-rwxr-xr-x 1 ubuntu ubuntu 1K Oct 24 00:34 run_final.sh
+-rw-r--r-- 1 ubuntu ubuntu 4K Oct 24 00:10 run_probe.py
+-rwxr-xr-x 1 ubuntu ubuntu 2K Oct 24 00:29 run_search.sh
+-rw-r--r-- 1 ubuntu ubuntu 5K Oct 24 00:21 sweep_probe.py
+-rw-r--r-- 1 ubuntu ubuntu 3K Oct 24 00:30 text_baseline.py
+-rw-r--r-- 1 ubuntu ubuntu 5K Oct 24 00:17 svext.py
+-rw-r--r-- 1 ubuntu ubuntu 1K Oct 24 00:15 dbg_load.py
+-rw-r--r-- 1 ubuntu ubuntu 1K Oct 24 00:14 dbg_sv.py
+-rw-r--r-- 1 ubuntu ubuntu 1K Oct 24 00:13 validate_sv.py
+-rw-r--r-- 1 ubuntu ubuntu 3K Oct 24 00:13 patch_fbank.py
+--- U2 ---
+-rw-r--r-- 1 ubuntu ubuntu 7K Oct 24 21:55 dump_whisper.py
+-rw-r--r-- 1 ubuntu ubuntu 6K Oct 24 22:14 dump_emotion2vec.py
+-rw-r--r-- 1 ubuntu ubuntu 3K Oct 24 21:57 probe_wl3.py
+-rw-r--r-- 1 ubuntu ubuntu 4K Oct 24 22:17 probe_generic.py
+--- U3 ---
+-rw-r--r-- 1 ubuntu ubuntu 12K Oct 25 08:16 train_heads.py
+-rw-r--r-- 1 ubuntu ubuntu 12K Oct 25 08:16 train_heads.py.bak-20261025
+-rwxrwxr-x 1 ubuntu ubuntu 3K Oct 25 08:15 run_u3_b2.sh
+-rwxrwxr-x 1 ubuntu ubuntu 3K Oct 25 08:57 run_u3_cma_fix.sh
+-rwxrwxr-x 1 ubuntu ubuntu 4K Oct 25 08:17 run_u3_v2.sh
+--- u1_out 里的 u1/u2/u3 产物 ---
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 00:28 u1_calib.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:33 u1_cfgW_L48.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:30 u1_cfgX_L28.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:30 u1_cfgX_L36.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:31 u1_cfgX_L48.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:31 u1_cfgY_L28.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:32 u1_cfgY_L36.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:32 u1_cfgY_L48.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:33 u1_cfgZ_L48.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 09:38 u1_concat_char_fixed.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 09:40 u1_concat_pho_fixed.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 00:38 u1_final_cma.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 00:37 u1_final_concat.json
+-rw-rw-r-- 1 ubuntu ubuntu 3K Oct 24 00:43 u1_final_cw.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 00:35 u1_final_hemo.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 00:36 u1_final_ppg.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 11:08 u1_ft_frozen.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 15:51 u1_ft_frozen_v2.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 10:58 u1_ft_smoke2.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 10:55 u1_ft_smoke.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 11:39 u1_ft_top2.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 16:30 u1_ft_top2_v2.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 11:29 u1_ft_top4.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 16:18 u1_ft_top4_v2.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 09:28 u1_independence.json
+-rw-rw-r-- 1 ubuntu ubuntu 6K Oct 24 09:27 u1_pho_final.json
+-rw-rw-r-- 1 ubuntu ubuntu 3K Oct 24 16:32 u1_ft_report.md
+-rw-rw-r-- 1 ubuntu ubuntu 6K Oct 24 09:42 u1_pho_report.md
+-rw-rw-r-- 1 ubuntu ubuntu 3K Oct 24 00:43 u1_report.md
+-rw-rw-r-- 1 ubuntu ubuntu 3K Oct 24 22:20 u2_e2v.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 22:18 u2_probe_frames_e2v.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 22:19 u2_probe_frames.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 22:20 u2_probe_frames_wl3.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 22:08 u2_probe_wl3.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 24 22:09 u2_wl3_L24.json
+-rw-rw-r-- 1 ubuntu ubuntu 6K Oct 25 08:16 u3_heads_all.json
+-rw-rw-r-- 1 ubuntu ubuntu 9K Oct 25 09:07 u3_heads_all_v2.json
+-rw-rw-r-- 1 ubuntu ubuntu 6K Oct 24 23:36 u3_heads.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 23:23 u3_smoke.json
+-rw-rw-r-- 1 ubuntu ubuntu 2K Oct 25 09:07 u3_v2_cma.json
+-rw-rw-r-- 1 ubuntu ubuntu 8K Oct 25 08:41 u3_v2_main.json
+-rw-rw-r-- 1 ubuntu ubuntu 3K Oct 25 08:16 u3_b2.log
+-rw-rw-r-- 1 ubuntu ubuntu 0K Oct 25 08:15 u3_b2_nohup.log
+-rw-rw-r-- 1 ubuntu ubuntu 17K Oct 25 09:07 u3_cma_fix.log
+-rw-rw-r-- 1 ubuntu ubuntu 93K Oct 25 08:45 u3_v2.log
+-rw-rw-r-- 1 ubuntu ubuntu 0K Oct 25 08:17 u3_v2_nohup.log
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 15:11 smoke_A.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 15:14 smoke_B.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 15:39 smoke_C2.json
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 15:22 smoke_D_traincma.json
+-rw-rw-r-- 1 ubuntu ubuntu 3K Oct 24 00:21 probe_sweep.json
+-rw-rw-r-- 1 ubuntu ubuntu 937K Oct 24 00:20 probe_meta.jsonl
+-rw-rw-r-- 1 ubuntu ubuntu 3K Oct 24 00:10 probe_smoke_meta.jsonl
+-rw-rw-r-- 1 ubuntu ubuntu 227855K Oct 24 00:20 probe_pooled.npz
+-rw-rw-r-- 1 ubuntu ubuntu 5K Oct 24 00:10 probe_smoke_pooled.npz
+-rw-rw-r-- 1 ubuntu ubuntu 1K Oct 24 00:31 text_baseline.json
+-rw-rw-r-- 1 ubuntu ubuntu 13K Oct 24 22:06 frames_wl3_test_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 37K Oct 24 22:02 frames_wl3_train_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 9K Oct 24 22:03 frames_wl3_valid_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 13K Oct 24 22:16 frames_e2v_test_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 37K Oct 24 22:15 frames_e2v_train_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 9K Oct 24 22:15 frames_e2v_valid_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 13K Oct 25 08:58 frames_pho_test_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 37K Oct 25 08:58 frames_pho_train_uid.json
+-rw-rw-r-- 1 ubuntu ubuntu 9K Oct 25 08:58 frames_pho_valid_uid.json
+=== 清理完成  2026-10-25 10:22:32  ===
+--- U2/U3 关联模型权重（失败路线的资产）---
+2.9G	models/hf/hub/models--openai--whisper-large-v3
+200K	models/hf/hub/models--emotion2vec--emotion2vec_base
+2.4G	models/hf/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft
+2.3G	models/hf/hub/blobs
+1.1G	models/models/iic--emotion2vec_base
+--- 剩余模型 ---
+340K	models/hf
+897M	models/models
+--- 残留引用检查 ---
+./ch-sims-v2/models/subNets/wav2vec_baseline.py

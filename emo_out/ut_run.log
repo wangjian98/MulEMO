@@ -1,0 +1,19 @@
+=== [2026-10-26 11:07:01] L36L48textppg (layers=36,48 sem=textppg text=bgeb) done rc=0 ===
+=== [2026-10-26 11:20:07] textonly (layers=48 sem=textonly text=bgeb) done rc=0 ===
+=== [2026-10-26 11:22:57] L48text (layers=48 sem=text text=bgeb) done rc=0 ===
+=== [2026-10-26 11:26:56] L36L48text (layers=36,48 sem=text text=bgeb) done rc=0 ===
+=== [2026-10-26 11:26:56] ALL DONE ===
+TEXTPPG_DONE
+ASR_STAGE_DONE
+UT2_STAGE_DONE
+GENLLM_DONE
+GENLLM2_DONE
+STAGEC_DONE
+UT2_STAGE_DONE
+STAGEC_DONE
+DUMP_CASIA_DONE
+UT3_DONE
+UT3_CASIA_DONE
+UT3B_DONE
+U40_DONE
+U_FULL_DONE

@@ -1,0 +1,54 @@
+layers=[12, 36, 48] sem=none head=attn_max frames=frames train=2722 valid=647 test=1034
+vocab(auto)=1
+[none|ce|s0] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+/home/ubuntu/mulEMO/train_u1v2.py:258: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"  [{args.sem}|{loss_kind}|s{seed}] ep{ep} loss={float(loss):.4f} "
+  [none|ce|s0] ep0 loss=1.0185 valid_acc=0.5951 valid_f1=0.3614
+  [none|ce|s0] ep10 loss=0.1686 valid_acc=0.7141 valid_f1=0.5399
+  [none|ce|s0] ep20 loss=0.0076 valid_acc=0.6600 valid_f1=0.5174
+  [none|ce|s0] ep30 loss=0.0083 valid_acc=0.6708 valid_f1=0.4874
+  [none|ce|s0] ep40 loss=0.0027 valid_acc=0.6847 valid_f1=0.5193
+  [none|ce|s0] ep49 loss=0.0016 valid_acc=0.6862 valid_f1=0.5326
+>>> layers=[12, 36, 48]|sem=none|ce|s0 accsel acc=0.7147 f1=0.5228 | f1sel acc=0.6683 f1=0.5764 | calib acc=0.6412 f1=0.5622 cls1=0.4574
+[none|ce|s1] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [none|ce|s1] ep0 loss=0.8321 valid_acc=0.5270 valid_f1=0.2489
+  [none|ce|s1] ep10 loss=0.4092 valid_acc=0.6708 valid_f1=0.5398
+  [none|ce|s1] ep20 loss=0.0152 valid_acc=0.7233 valid_f1=0.5463
+  [none|ce|s1] ep30 loss=0.0025 valid_acc=0.6878 valid_f1=0.5628
+  [none|ce|s1] ep40 loss=0.0047 valid_acc=0.6878 valid_f1=0.5416
+  [none|ce|s1] ep49 loss=0.2021 valid_acc=0.6832 valid_f1=0.5427
+>>> layers=[12, 36, 48]|sem=none|ce|s1 accsel acc=0.6992 f1=0.5633 | f1sel acc=0.6422 f1=0.5563 | calib acc=0.6721 f1=0.5613 cls1=0.2872
+[none|ce|s2] cnt=[1354.0, 232.0, 1136.0] w=[1.0, 1.0, 1.0]
+  [none|ce|s2] ep0 loss=1.0657 valid_acc=0.5966 valid_f1=0.4169
+  [none|ce|s2] ep10 loss=0.0965 valid_acc=0.6708 valid_f1=0.5485
+  [none|ce|s2] ep20 loss=0.1440 valid_acc=0.6692 valid_f1=0.5488
+  [none|ce|s2] ep30 loss=0.0052 valid_acc=0.6940 valid_f1=0.5177
+  [none|ce|s2] ep40 loss=0.0025 valid_acc=0.6986 valid_f1=0.5415
+  [none|ce|s2] ep49 loss=0.0030 valid_acc=0.6986 valid_f1=0.5474
+>>> layers=[12, 36, 48]|sem=none|ce|s2 accsel acc=0.6925 f1=0.5309 | f1sel acc=0.6741 f1=0.5917 | calib acc=0.7060 f1=0.5993 cls1=0.2979
+[none|cw|s0] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [none|cw|s0] ep0 loss=1.2069 valid_acc=0.6074 valid_f1=0.3973
+  [none|cw|s0] ep10 loss=0.1278 valid_acc=0.6816 valid_f1=0.5604
+  [none|cw|s0] ep20 loss=0.0151 valid_acc=0.6723 valid_f1=0.5498
+  [none|cw|s0] ep30 loss=0.0045 valid_acc=0.6816 valid_f1=0.5496
+  [none|cw|s0] ep40 loss=0.0034 valid_acc=0.7002 valid_f1=0.5733
+  [none|cw|s0] ep49 loss=0.0030 valid_acc=0.6971 valid_f1=0.5608
+>>> layers=[12, 36, 48]|sem=none|cw|s0 accsel acc=0.6954 f1=0.5639 | f1sel acc=0.6838 f1=0.5715 | calib acc=0.6867 f1=0.5713 cls1=0.2660
+[none|cw|s1] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [none|cw|s1] ep0 loss=1.1023 valid_acc=0.5440 valid_f1=0.2932
+  [none|cw|s1] ep10 loss=0.3883 valid_acc=0.6646 valid_f1=0.5547
+  [none|cw|s1] ep20 loss=0.0203 valid_acc=0.7063 valid_f1=0.5391
+  [none|cw|s1] ep30 loss=0.0107 valid_acc=0.6801 valid_f1=0.5124
+  [none|cw|s1] ep40 loss=0.0060 valid_acc=0.6924 valid_f1=0.5331
+  [none|cw|s1] ep49 loss=0.0023 valid_acc=0.6893 valid_f1=0.5288
+>>> layers=[12, 36, 48]|sem=none|cw|s1 accsel acc=0.7118 f1=0.5559 | f1sel acc=0.7031 f1=0.5851 | calib acc=0.6634 f1=0.5724 cls1=0.4043
+[none|cw|s2] cnt=[1354.0, 232.0, 1136.0] w=[0.67, 3.911, 0.799]
+  [none|cw|s2] ep0 loss=1.2102 valid_acc=0.4235 valid_f1=0.2380
+  [none|cw|s2] ep10 loss=0.1745 valid_acc=0.6584 valid_f1=0.5093
+  [none|cw|s2] ep20 loss=0.0342 valid_acc=0.6971 valid_f1=0.5068
+  [none|cw|s2] ep30 loss=0.0113 valid_acc=0.6971 valid_f1=0.5320
+  [none|cw|s2] ep40 loss=0.0064 valid_acc=0.6878 valid_f1=0.5846
+  [none|cw|s2] ep49 loss=0.0033 valid_acc=0.7094 valid_f1=0.5811
+>>> layers=[12, 36, 48]|sem=none|cw|s2 accsel acc=0.7031 f1=0.5735 | f1sel acc=0.6886 f1=0.5718 | calib acc=0.6867 f1=0.5655 cls1=0.2234
+saved -> /home/ubuntu/mulEMO/emo_out/u1v2_L12L36L48.json
