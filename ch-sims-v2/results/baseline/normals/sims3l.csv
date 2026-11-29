@@ -1,2 +1,0 @@
-Model,Mult_acc_2,Mult_acc_2_weak,Mult_acc_3,Mult_acc_5,F1_score,MAE,Corr,R_squre,Loss
-v1,"(np.float64(80.85), np.float64(0.0))","(np.float64(71.43), np.float64(0.0))","(np.float64(73.11), np.float64(0.0))","(np.float64(53.77), np.float64(0.0))","(np.float64(80.88), np.float64(0.0))","(np.float32(29.72), np.float32(0.0))","(np.float64(72.89), np.float64(0.0))","(np.float64(51.32), np.float64(0.0))","(np.float64(81.31), np.float64(0.0))"

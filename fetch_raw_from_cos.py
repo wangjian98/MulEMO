@@ -2,6 +2,8 @@
 """mulEMO raw/Raw ← COS 归档回补脚本
 用途：本地原始视频已归档到 COS，需要时一键拉回原路径。
 用法: /home/ubuntu/mulEMO/.venv/bin/python /home/ubuntu/mulEMO/fetch_raw_from_cos.py [--yes]
+⚠️ 2026-11-29 起 .venv 已删、qcloud_cos SDK 无法安装 → 改用:
+   cd /home/ubuntu/mulEMO && ./venv_u1/bin/coscmd download -r mulEMO/raw/Raw/ data/raw/Raw/
 """
 import os, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
