@@ -194,6 +194,7 @@ def main():
     ap.add_argument("--head", default="attn_max", choices=["attn", "attn_max"])
     ap.add_argument("--losses", default="ce,cw")
     ap.add_argument("--seeds", type=int, default=3)
+    ap.add_argument("--seed_list", default="", help="逗号分隔显式 seed 列表，优先于 --seeds 计数")
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--d", type=int, default=128)
@@ -233,8 +234,9 @@ def main():
     d_in = D_HEMO * len(args.layers)
     out = []
 
+    seed_list = [int(x) for x in args.seed_list.split(",") if x.strip()] or list(range(args.seeds))
     for loss_kind in args.losses.split(","):
-        for seed in range(args.seeds):
+        for seed in seed_list:
             rng = random.Random(seed)
             np.random.seed(seed); torch.manual_seed(seed)
             model = UT(d_in, args.d, args.dropout, 3, args.sem, args.ppg_d,

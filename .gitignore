@@ -52,3 +52,6 @@ emo_out/*.npy
 ch-sims-v2/pretrained_model/
 ch-sims-v2/.git.thuiar_backup/
 ch-sims-v2/show/
+
+# GateFuse-Emo 情绪线缓存数据（可由 prep_gatefuse.py 重建，不入库）
+data/gatefuse/
