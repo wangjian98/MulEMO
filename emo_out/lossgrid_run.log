@@ -1,0 +1,131 @@
+=== runner start Fri Dec  4 12:11:20 AM CST 2026 ===
+=== smoke soft ===
+Traceback (most recent call last):
+  File "/home/ubuntu/mulEMO/train_annogate.py", line 36, in <module>
+    import torch
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/torch/__init__.py", line 442, in <module>
+    from torch._C import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^
+ImportError: libcusparseLt.so.0: cannot open shared object file: No such file or directory
+SMOKE_FAIL_SOFT
+=== runner start Fri Dec  4 12:13:20 AM CST 2026 ===
+=== smoke soft ===
+[smoke_soft seed 42] accsel acc=0.7292 f1=0.6364 mid=0.4894 | cost acc=0.5387 mid=0.7979 | 14.4s
+done -> /home/ubuntu/mulEMO/emo_out/ag_smoke_soft.json
+=== smoke focal+w ===
+[smoke_fw seed 42] accsel acc=0.7747 f1=0.6429 mid=0.2553 | cost acc=0.7147 mid=0.5213 | 14.4s
+done -> /home/ubuntu/mulEMO/emo_out/ag_smoke_fw.json
+=== smoke OK Fri Dec  4 12:13:56 AM CST 2026 ===
+=== GRID1 fg05w1 focal=0.5 w=1 Fri Dec  4 12:13:56 AM CST 2026 ===
+[fg05w1 seed 42] accsel acc=0.7698 f1=0.5365 mid=0.0 | cost acc=0.6925 mid=0.3936 | 182.6s
+[fg05w1 seed 123] accsel acc=0.7785 f1=0.6146 mid=0.1489 | cost acc=0.7128 mid=0.4681 | 180.7s
+[fg05w1 seed 777] accsel acc=0.7698 f1=0.6136 mid=0.1596 | cost acc=0.7398 mid=0.266 | 179.8s
+[fg05w1 seed 2024] accsel acc=0.7795 f1=0.5754 mid=0.0532 | cost acc=0.7128 mid=0.3936 | 179.3s
+[fg05w1 seed 31415] accsel acc=0.7708 f1=0.6584 mid=0.3298 | cost acc=0.6567 mid=0.5426 | 181.7s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg05w1.json
+=== GRID1 fg05w1 rc=0 ===
+=== GRID1 fg05w2 focal=0.5 w=2 Fri Dec  4 12:29:04 AM CST 2026 ===
+[fg05w2 seed 42] accsel acc=0.7698 f1=0.6310 mid=0.2234 | cost acc=0.7369 mid=0.3936 | 181.4s
+[fg05w2 seed 123] accsel acc=0.7785 f1=0.6005 mid=0.1064 | cost acc=0.7166 mid=0.4362 | 180.4s
+[fg05w2 seed 777] accsel acc=0.7631 f1=0.6315 mid=0.2447 | cost acc=0.7099 mid=0.2234 | 180.0s
+[fg05w2 seed 2024] accsel acc=0.7747 f1=0.6452 mid=0.2766 | cost acc=0.7050 mid=0.5319 | 181.2s
+[fg05w2 seed 31415] accsel acc=0.7321 f1=0.5853 mid=0.1809 | cost acc=0.6799 mid=0.3298 | 180.3s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg05w2.json
+=== GRID1 fg05w2 rc=0 ===
+=== GRID1 fg05w3 focal=0.5 w=3 Fri Dec  4 12:44:11 AM CST 2026 ===
+[fg05w3 seed 42] accsel acc=0.7611 f1=0.6366 mid=0.2872 | cost acc=0.7292 mid=0.4043 | 182.8s
+[fg05w3 seed 123] accsel acc=0.7650 f1=0.6263 mid=0.2234 | cost acc=0.7099 mid=0.4894 | 180.8s
+[fg05w3 seed 777] accsel acc=0.7611 f1=0.6025 mid=0.1489 | cost acc=0.7215 mid=0.4043 | 181.5s
+[fg05w3 seed 2024] accsel acc=0.7563 f1=0.5694 mid=0.0745 | cost acc=0.6750 mid=0.4468 | 181.7s
+[fg05w3 seed 31415] accsel acc=0.7689 f1=0.5959 mid=0.117 | cost acc=0.6925 mid=0.5 | 181.5s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg05w3.json
+=== GRID1 fg05w3 rc=0 ===
+=== GRID1 fg10w2 focal=1.0 w=2 Fri Dec  4 12:59:23 AM CST 2026 ===
+[fg10w2 seed 42] accsel acc=0.7398 f1=0.5866 mid=0.1596 | cost acc=0.7244 mid=0.234 | 181.8s
+[fg10w2 seed 123] accsel acc=0.7524 f1=0.5950 mid=0.1596 | cost acc=0.7437 mid=0.2021 | 181.3s
+[fg10w2 seed 777] accsel acc=0.7708 f1=0.5800 mid=0.0745 | cost acc=0.6402 mid=0.5213 | 182.3s
+[fg10w2 seed 2024] accsel acc=0.7718 f1=0.6480 mid=0.2979 | cost acc=0.6828 mid=0.5638 | 181.9s
+[fg10w2 seed 31415] accsel acc=0.7592 f1=0.6233 mid=0.234 | cost acc=0.7563 mid=0.2872 | 179.6s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg10w2.json
+=== GRID1 fg10w2 rc=0 ===
+=== GRID1 fg10w3 focal=1.0 w=3 Fri Dec  4 01:14:33 AM CST 2026 ===
+[fg10w3 seed 42] accsel acc=0.7611 f1=0.6454 mid=0.3298 | cost acc=0.7089 mid=0.4681 | 180.6s
+[fg10w3 seed 123] accsel acc=0.7495 f1=0.6169 mid=0.2447 | cost acc=0.7456 mid=0.2447 | 180.0s
+[fg10w3 seed 777] accsel acc=0.7621 f1=0.6033 mid=0.1489 | cost acc=0.7089 mid=0.4787 | 179.4s
+[fg10w3 seed 2024] accsel acc=0.7834 f1=0.6401 mid=0.2021 | cost acc=0.7766 mid=0.2447 | 180.2s
+[fg10w3 seed 31415] accsel acc=0.7573 f1=0.6299 mid=0.266 | cost acc=0.7360 mid=0.3191 | 179.9s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg10w3.json
+=== GRID1 fg10w3 rc=0 ===
+=== GRID1 fg15w1 focal=1.5 w=1 Fri Dec  4 01:29:37 AM CST 2026 ===
+[fg15w1 seed 42] accsel acc=0.7669 f1=0.5993 mid=0.1277 | cost acc=0.7650 mid=0.1915 | 182.4s
+[fg15w1 seed 123] accsel acc=0.7737 f1=0.6335 mid=0.2234 | cost acc=0.6741 mid=0.5426 | 182.4s
+[fg15w1 seed 777] accsel acc=0.7679 f1=0.6004 mid=0.1277 | cost acc=0.7031 mid=0.2553 | 178.5s
+[fg15w1 seed 2024] accsel acc=0.7785 f1=0.5850 mid=0.0745 | cost acc=0.6586 mid=0.4894 | 179.7s
+[fg15w1 seed 31415] accsel acc=0.7727 f1=0.6408 mid=0.234 | cost acc=0.7050 mid=0.5426 | 178.9s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg15w1.json
+=== GRID1 fg15w1 rc=0 ===
+=== GRID1 fg15w2 focal=1.5 w=2 Fri Dec  4 01:44:42 AM CST 2026 ===
+[fg15w2 seed 42] accsel acc=0.7679 f1=0.6056 mid=0.1383 | cost acc=0.7582 mid=0.1702 | 183.2s
+[fg15w2 seed 123] accsel acc=0.7476 f1=0.6576 mid=0.5106 | cost acc=0.6373 mid=0.6064 | 180.8s
+[fg15w2 seed 777] accsel acc=0.7737 f1=0.6014 mid=0.117 | cost acc=0.6151 mid=0.6277 | 179.7s
+[fg15w2 seed 2024] accsel acc=0.7737 f1=0.6494 mid=0.2979 | cost acc=0.6644 mid=0.5851 | 179.1s
+[fg15w2 seed 31415] accsel acc=0.7582 f1=0.6216 mid=0.2234 | cost acc=0.7573 mid=0.2872 | 178.5s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg15w2.json
+=== GRID1 fg15w2 rc=0 ===
+=== GRID1 fg15w3 focal=1.5 w=3 Fri Dec  4 01:59:47 AM CST 2026 ===
+[fg15w3 seed 42] accsel acc=0.7553 f1=0.5808 mid=0.1064 | cost acc=0.7505 mid=0.1702 | 182.3s
+[fg15w3 seed 123] accsel acc=0.7544 f1=0.6259 mid=0.2553 | cost acc=0.7466 mid=0.266 | 182.8s
+[fg15w3 seed 777] accsel acc=0.7640 f1=0.6055 mid=0.1489 | cost acc=0.6934 mid=0.5319 | 181.0s
+[fg15w3 seed 2024] accsel acc=0.7398 f1=0.5995 mid=0.2128 | cost acc=0.7331 mid=0.266 | 183.0s
+[fg15w3 seed 31415] accsel acc=0.7573 f1=0.5798 mid=0.0957 | cost acc=0.7447 mid=0.1064 | 181.9s
+done -> /home/ubuntu/mulEMO/emo_out/ag_fg15w3.json
+=== GRID1 fg15w3 rc=0 ===
+=== GRID2 st03w0 tau=0.3 w=0 Fri Dec  4 02:15:02 AM CST 2026 ===
+[st03w0 seed 42] accsel acc=0.7582 f1=0.6288 mid=0.2766 | cost acc=0.7128 mid=0.4468 | 183.6s
+[st03w0 seed 123] accsel acc=0.7553 f1=0.6499 mid=0.4043 | cost acc=0.6983 mid=0.5319 | 181.7s
+[st03w0 seed 777] accsel acc=0.7747 f1=0.6429 mid=0.2553 | cost acc=0.7166 mid=0.4681 | 181.9s
+[st03w0 seed 2024] accsel acc=0.7669 f1=0.6490 mid=0.3404 | cost acc=0.7147 mid=0.5213 | 181.4s
+[st03w0 seed 31415] accsel acc=0.7727 f1=0.6059 mid=0.1383 | cost acc=0.6954 mid=0.5426 | 181.2s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st03w0.json
+=== GRID2 st03w0 rc=0 ===
+=== GRID2 st03w3 tau=0.3 w=3 Fri Dec  4 02:30:16 AM CST 2026 ===
+[st03w3 seed 42] accsel acc=0.7002 f1=0.6288 mid=0.6489 | cost acc=0.6934 mid=0.6064 | 185.2s
+[st03w3 seed 123] accsel acc=0.7418 f1=0.6508 mid=0.4787 | cost acc=0.7176 mid=0.4574 | 184.5s
+[st03w3 seed 777] accsel acc=0.7515 f1=0.6578 mid=0.4894 | cost acc=0.6915 mid=0.5957 | 184.7s
+[st03w3 seed 2024] accsel acc=0.7205 f1=0.6274 mid=0.4681 | cost acc=0.7321 mid=0.4043 | 184.3s
+[st03w3 seed 31415] accsel acc=0.7331 f1=0.6347 mid=0.4149 | cost acc=0.7263 mid=0.4681 | 183.3s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st03w3.json
+=== GRID2 st03w3 rc=0 ===
+=== GRID2 st06w0 tau=0.6 w=0 Fri Dec  4 02:45:41 AM CST 2026 ===
+[st06w0 seed 42] accsel acc=0.7050 f1=0.5900 mid=0.3298 | cost acc=0.4323 mid=0.7128 | 185.9s
+[st06w0 seed 123] accsel acc=0.7118 f1=0.6297 mid=0.5532 | cost acc=0.5087 mid=0.7553 | 184.2s
+[st06w0 seed 777] accsel acc=0.7466 f1=0.6409 mid=0.4149 | cost acc=0.5126 mid=0.8085 | 184.8s
+[st06w0 seed 2024] accsel acc=0.7292 f1=0.6229 mid=0.4043 | cost acc=0.5909 mid=0.5213 | 183.3s
+[st06w0 seed 31415] accsel acc=0.7311 f1=0.6327 mid=0.4574 | cost acc=0.5058 mid=0.7872 | 183.0s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st06w0.json
+=== GRID2 st06w0 rc=0 ===
+=== GRID2 st06w3 tau=0.6 w=3 Fri Dec  4 03:01:06 AM CST 2026 ===
+[st06w3 seed 42] accsel acc=0.7002 f1=0.6287 mid=0.6277 | cost acc=0.5416 mid=0.8617 | 186.6s
+[st06w3 seed 123] accsel acc=0.6779 f1=0.6081 mid=0.6596 | cost acc=0.5861 mid=0.7234 | 186.1s
+[st06w3 seed 777] accsel acc=0.6954 f1=0.6206 mid=0.5851 | cost acc=0.5126 mid=0.766 | 184.0s
+[st06w3 seed 2024] accsel acc=0.7408 f1=0.6452 mid=0.4787 | cost acc=0.6161 mid=0.6489 | 183.7s
+[st06w3 seed 31415] accsel acc=0.7166 f1=0.6297 mid=0.5213 | cost acc=0.5551 mid=0.6915 | 182.9s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st06w3.json
+=== GRID2 st06w3 rc=0 ===
+=== GRID2 st10w0 tau=1.0 w=0 Fri Dec  4 03:16:33 AM CST 2026 ===
+[st10w0 seed 42] accsel acc=0.6847 f1=0.6046 mid=0.5426 | cost acc=0.3269 mid=0.9362 | 185.7s
+[st10w0 seed 123] accsel acc=0.6992 f1=0.6083 mid=0.4681 | cost acc=0.3588 mid=0.9043 | 185.7s
+[st10w0 seed 777] accsel acc=0.7021 f1=0.6147 mid=0.4894 | cost acc=0.3104 mid=0.883 | 185.4s
+[st10w0 seed 2024] accsel acc=0.7389 f1=0.6354 mid=0.4362 | cost acc=0.3839 mid=0.8936 | 183.9s
+[st10w0 seed 31415] accsel acc=0.6954 f1=0.6220 mid=0.617 | cost acc=0.3636 mid=0.9255 | 184.7s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st10w0.json
+=== GRID2 st10w0 rc=0 ===
+=== GRID2 st10w3 tau=1.0 w=3 Fri Dec  4 03:32:02 AM CST 2026 ===
+[st10w3 seed 42] accsel acc=0.7186 f1=0.6253 mid=0.5213 | cost acc=0.3985 mid=0.8723 | 185.1s
+[st10w3 seed 123] accsel acc=0.6867 f1=0.6109 mid=0.5851 | cost acc=0.3549 mid=0.883 | 184.7s
+[st10w3 seed 777] accsel acc=0.6905 f1=0.6097 mid=0.5213 | cost acc=0.3201 mid=0.9149 | 185.6s
+[st10w3 seed 2024] accsel acc=0.6867 f1=0.6171 mid=0.6596 | cost acc=0.3453 mid=0.9681 | 184.7s
+[st10w3 seed 31415] accsel acc=0.6779 f1=0.6123 mid=0.6383 | cost acc=0.3075 mid=0.9362 | 184.9s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st10w3.json
+=== GRID2 st10w3 rc=0 ===
+ALL_DONE Fri Dec  4 03:47:31 AM CST 2026

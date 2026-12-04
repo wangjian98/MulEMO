@@ -132,3 +132,16 @@ python run.py --modelName flowmamba_o --datasetName sims3l \
 ## 作者
 
 作者信息匿名。如需联系，请通过 [commit 历史](https://github.com/wangjian98/MulEMO/commits/main) 或 [GitHub Issues](https://github.com/wangjian98/MulEMO/issues) 沟通。
+## AnnoGate-Emo 与连续价量软标签线（2026-12）
+
+继 GateFuse-Emo 之后的两步推进（论文：docs/paper_softlabel_zh.md）：
+
+1. **AnnoGate-Emo**（外生标注一致性监督门）：25 配置 × 5 种子受控矩阵，6 条假设中 5 条证伪/不确定——外生监督假说被系统性否定（唯一显著正向因素是视频 Bi-GRU，Holm p=0.036）。
+2. **连续价量高斯软标签**：简单骨架（无门控）上中间类召回 0.238 → 0.585（+34.7pt，配对 t p=0.012），macro-F1 持平；τ/ρ 双旋钮可调权衡。
+
+| 配置 | acc | macro-F1 | 中间类召回 |
+|---|---:|---:|---:|
+| A0 基线 | 0.7507 | 0.6136 | 0.2383 |
+| st τ=1.0 w=3（软标签） | 0.6921 | 0.6151 | **0.5851** |
+
+官方连续口径：Acc-3 75.98 / MAE 0.2791 / Corr 0.7704（thuiar MMSA v2 公开最好 73.71/0.2905/0.7378）。

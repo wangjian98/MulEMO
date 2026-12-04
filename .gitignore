@@ -55,3 +55,7 @@ ch-sims-v2/show/
 
 # GateFuse-Emo 情绪线缓存数据（可由 prep_gatefuse.py 重建，不入库）
 data/gatefuse/
+
+# 注：AnnoGate/软标签线缓存数据可重建，不入库
+data/annogate/
+emo_out/annogate_dump/
