@@ -193,6 +193,9 @@ y_pred_ensemble = (1/K) · Σ y_pred_i,  i ∈ top-K
 | **FlowMamba-O (v6)** | 82.48 | 57.58 | 0.282 | 本文 |
 | **FlowMamba-O (v10)** | 83.08 | 59.38 | 0.277 | 本文 |
 | **FlowMamba-O (v11)** | **83.56** | **59.28** | **0.277** | 本文 |
+| MVFA（LLM 适配器路线）[8] | 84.62 | — | — | 2026 |
+
+注：MVFA（ChatGLM3-6B 底座，参数高效微调）为当前 CH-SIMS v2.0 最高公开 Acc-2，底座路线与本文不同，仅作参照；本文 83.56 为**非 LLM 底座**最佳。另经 2026-12-05 核验，本文使用的数据划分即数据集官方发布划分（ICMI 2022, Table 1）。
 
 ---
 
@@ -251,6 +254,7 @@ v11 阶段 seed=2027 表现欠佳（Acc-2=81.14），可能原因：
 5. Tsai, Y. H., et al. (2019). *Multimodal Transformer for Unaligned Multimodal Language Sequences*. ACL.
 6. CaReFlow Authors (2026). *Causal Rectification Flow for Multimodal Sentiment Analysis*. arXiv:2601.xxxxx.
 7. Gu, A., et al. (2024). *Mamba: Linear-Time Sequence Modeling with Selective State Spaces*. arXiv:2312.00752.
+8. Shao, P., et al. (2026). *MVFA: A Multi-View Text-Guided Multimodal Fusion LLM Adapter for Sentiment Analysis and Emotion Recognition*. arXiv:2609.06188.
 
 ---
 

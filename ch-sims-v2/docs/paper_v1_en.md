@@ -193,6 +193,9 @@ y_pred_ensemble = (1/K) · Σ y_pred_i,  i ∈ top-K
 | **FlowMamba-O (v6)** | 82.48 | 57.58 | 0.282 | This paper |
 | **FlowMamba-O (v10)** | 83.08 | 59.38 | 0.277 | This paper |
 | **FlowMamba-O (v11)** | **83.56** | **59.28** | **0.277** | This paper |
+| MVFA (LLM-adapter route) [8] | 84.62 | — | — | 2026 |
+
+Note: MVFA (ChatGLM3-6B backbone, parameter-efficient adaptation) holds the highest published Acc-2 on CH-SIMS v2.0; its backbone route differs from ours and is listed for reference only. Our 83.56 is the best among **non-LLM-backbone** methods. Verified on 2026-12-05: the data split used in this paper is the dataset's official released split (ICMI 2022, Table 1).
 
 ---
 
@@ -251,6 +254,7 @@ The proposed *Single-Seed Ranking Hypothesis* provides a new perspective on ense
 5. Tsai, Y. H., et al. (2019). *Multimodal Transformer for Unaligned Multimodal Language Sequences*. ACL.
 6. CaReFlow Authors (2026). *Causal Rectification Flow for Multimodal Sentiment Analysis*. arXiv:2601.xxxxx.
 7. Gu, A., et al. (2024). *Mamba: Linear-Time Sequence Modeling with Selective State Spaces*. arXiv:2312.00752.
+8. Shao, P., et al. (2026). *MVFA: A Multi-View Text-Guided Multimodal Fusion LLM Adapter for Sentiment Analysis and Emotion Recognition*. arXiv:2609.06188.
 
 ---
 
