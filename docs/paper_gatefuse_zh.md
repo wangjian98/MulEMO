@@ -174,6 +174,8 @@ AdamW + OneCycle，学习率 1e-3、权重衰减 1e-2、批大小 16、50 轮、
 | valid | 334 | 62 | 251 | 647 | 9.6% |
 | test | 503 | **94** | 437 | 1034 | 9.1% |
 
+该划分与数据集官方发布划分一致（ICMI 2022 [1] Table 1：train/valid 逐类计数完全吻合，test 合计 1034；论文正文总数 4,402 与其 Table 1 合计 4,403 自相矛盾，以发布数据文件为准）。
+
 ### 5.2 中间类的结构诊断
 
 这是本文方法设计的直接依据。除样本数外，以下统计均在 **train 划分**（2722 条）上计算——在三个划分合并统计时比例会显著变化（例如中性样本唤醒度落在 [−0.2,+0.2] 的比例合并后为 72.4%）：
@@ -372,7 +374,7 @@ atv_cons 三种子在测试集上的混淆矩阵（行=真值，列=预测）：
 
 ## 参考文献
 
-[1] Yu, Y., et al. (2024). *CH-SIMS v2.0: A Fine-grained Multi-label Chinese Multimodal Sentiment Analysis Dataset*. ACL. 数据集主页：thuiar.github.io/sims.github.io/chsims
+[1] Liu, Y., Yuan, Z., Mao, H., Liang, Z., Yang, W., Qiu, Y., Cheng, T., Li, X., Xu, H., & Gao, K. (2022). *Make Acoustic and Visual Cues Matter: CH-SIMS v2.0 Dataset and AV-Mixup Consistent Module*. ICMI 2022. arXiv:2209.02604. doi:10.1145/3536221.3556630. 数据集与官方代码：https://github.com/thuiar/ch-sims-v2
 
 [2] Yu, Y., Chen, H., Zhang, S., et al. (2020). *CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotation of Modality*. ACL. https://aclanthology.org/2020.acl-main.343
 

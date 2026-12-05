@@ -1,0 +1,26 @@
+=== official repro start Sat Dec  5 11:23:17 PM CST 2026 ===
+=== A0off start 23:23:17 ===
+=== A6off start 23:23:17 ===
+=== st10w3off start 23:23:17 ===
+[A0off seed 42] accsel acc=0.7408 f1=0.6411 mid=0.4255 | cost acc=0.7108 mid=0.4574 | 236.9s
+[st10w3off seed 42] accsel acc=0.7186 f1=0.6253 mid=0.5213 | cost acc=0.3985 mid=0.8723 | 238.8s
+[A6off seed 42] accsel acc=0.7563 f1=0.6093 mid=0.1809 | cost acc=0.7563 mid=0.1915 | 306.8s
+[A0off seed 123] accsel acc=0.7524 f1=0.5995 mid=0.1596 | cost acc=0.7456 mid=0.1915 | 231.9s
+[st10w3off seed 123] accsel acc=0.6867 f1=0.6109 mid=0.5851 | cost acc=0.3549 mid=0.883 | 232.6s
+[A6off seed 123] accsel acc=0.7611 f1=0.6588 mid=0.3936 | cost acc=0.7108 mid=0.5213 | 311.3s
+[A0off seed 777] accsel acc=0.7437 f1=0.6222 mid=0.2872 | cost acc=0.7302 mid=0.4255 | 231.1s
+[st10w3off seed 777] accsel acc=0.6905 f1=0.6097 mid=0.5213 | cost acc=0.3201 mid=0.9149 | 235.0s
+[A0off seed 2024] accsel acc=0.7456 f1=0.5900 mid=0.1596 | cost acc=0.7437 mid=0.1596 | 225.4s
+[A6off seed 777] accsel acc=0.7689 f1=0.6418 mid=0.266 | cost acc=0.7679 mid=0.2872 | 310.1s
+[st10w3off seed 2024] accsel acc=0.6867 f1=0.6171 mid=0.6596 | cost acc=0.3453 mid=0.9681 | 232.0s
+[A0off seed 31415] accsel acc=0.7708 f1=0.6153 mid=0.1596 | cost acc=0.7660 mid=0.1702 | 227.5s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0off.json
+=== A0off rc=0 done 23:42:34 ===
+[st10w3off seed 31415] accsel acc=0.6779 f1=0.6123 mid=0.6383 | cost acc=0.3075 mid=0.9362 | 230.3s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st10w3off.json
+=== st10w3off rc=0 done 23:42:50 ===
+[A6off seed 2024] accsel acc=0.7515 f1=0.6084 mid=0.1915 | cost acc=0.7350 mid=0.2021 | 292.6s
+[A6off seed 31415] accsel acc=0.7611 f1=0.6170 mid=0.1915 | cost acc=0.7573 mid=0.2234 | 241.8s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A6off.json
+=== A6off rc=0 done 23:47:43 ===
+=== ALL DONE Sat Dec  5 11:47:43 PM CST 2026 ===

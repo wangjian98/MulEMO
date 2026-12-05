@@ -36,7 +36,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from sklearn.metrics import roc_auc_score, average_precision_score
+from sklearn.metrics import roc_auc_score, average_precision_score, f1_score
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import emo_core as E
@@ -517,6 +517,16 @@ def full_metrics(probs, Y, YV, Vpred, g=None, kap=None, maxd=None, ctype=None):
         r["acc3"] = round(float((E.to_bin(vp, E.MS3) == E.to_bin(tv, E.MS3)).mean()), 4)
         r["acc5"] = round(float((E.to_bin(vp, E.MS5) == E.to_bin(tv, E.MS5)).mean()), 4)
         r["corr"] = round(float(np.corrcoef(vp, tv)[0, 1]), 4) if len(set(vp.tolist())) > 1 else None
+        # MMSA/AV-MC 官方口径补齐(2026-12-05): Mult_acc_2 / F1(weighted, MS2 bins) / Acc2_weak(|v|<=0.4)
+        pb2 = E.to_bin(vp, E.MS2); tb2 = E.to_bin(tv, E.MS2)
+        r["acc2"] = round(float((pb2 == tb2).mean()), 4)
+        try:
+            r["f1_bin"] = round(float(f1_score(tb2, pb2, average="weighted")), 4)
+        except Exception:
+            r["f1_bin"] = None
+        msk = np.abs(tv) <= 0.4
+        if int(msk.sum()) > 0:
+            r["acc2_weak"] = round(float((pb2[msk] == tb2[msk]).mean()), 4)
     if maxd is not None:
         conf = {}
         for nm, msk in (("benign", (maxd > 0) & (maxd <= 0.6)), ("severe", maxd > 0.6)):
