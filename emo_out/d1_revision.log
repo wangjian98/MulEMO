@@ -1,0 +1,41 @@
+########## D1 REVISION RUN START 12-12 10:40:41 ##########
+=== [12-12 10:40:41] START A0r10 ===
+=== [12-12 10:40:41] START st10w3r10 ===
+=== [12-12 10:40:41] START A0lr4r10 ===
+[A0lr4r10 seed 42] accsel acc=0.7669 f1=0.6338 mid=0.2447 | cost acc=0.7563 mid=0.266 | 119.1s
+[st10w3r10 seed 42] accsel acc=0.7186 f1=0.6253 mid=0.5213 | cost acc=0.3985 mid=0.8723 | 222.7s
+[A0r10 seed 42] accsel acc=0.7408 f1=0.6411 mid=0.4255 | cost acc=0.7108 mid=0.4574 | 227.7s
+[A0lr4r10 seed 123] accsel acc=0.7515 f1=0.6445 mid=0.383 | cost acc=0.7544 mid=0.3936 | 115.3s
+[A0lr4r10 seed 777] accsel acc=0.7573 f1=0.6343 mid=0.2872 | cost acc=0.7350 mid=0.2766 | 117.5s
+[A0r10 seed 123] accsel acc=0.7524 f1=0.5995 mid=0.1596 | cost acc=0.7456 mid=0.1915 | 222.0s
+[st10w3r10 seed 123] accsel acc=0.6867 f1=0.6109 mid=0.5851 | cost acc=0.3549 mid=0.883 | 232.5s
+[A0lr4r10 seed 2024] accsel acc=0.7611 f1=0.6393 mid=0.2872 | cost acc=0.7563 mid=0.2979 | 113.8s
+[A0lr4r10 seed 31415] accsel acc=0.7592 f1=0.6523 mid=0.383 | cost acc=0.7553 mid=0.4255 | 116.3s
+[A0r10 seed 777] accsel acc=0.7437 f1=0.6222 mid=0.2872 | cost acc=0.7302 mid=0.4255 | 217.1s
+[st10w3r10 seed 777] accsel acc=0.6905 f1=0.6097 mid=0.5213 | cost acc=0.3201 mid=0.9149 | 232.4s
+[A0lr4r10 seed 7] accsel acc=0.7495 f1=0.6363 mid=0.3404 | cost acc=0.7360 mid=0.4574 | 116.4s
+[A0lr4r10 seed 13] accsel acc=0.7631 f1=0.6575 mid=0.3936 | cost acc=0.7611 mid=0.4255 | 116.2s
+[A0r10 seed 2024] accsel acc=0.7456 f1=0.5900 mid=0.1596 | cost acc=0.7437 mid=0.1596 | 224.3s
+[st10w3r10 seed 2024] accsel acc=0.6867 f1=0.6171 mid=0.6596 | cost acc=0.3453 mid=0.9681 | 229.7s
+[A0lr4r10 seed 99] accsel acc=0.7573 f1=0.6454 mid=0.3404 | cost acc=0.7476 mid=0.3404 | 114.7s
+[A0lr4r10 seed 2025] accsel acc=0.7611 f1=0.6461 mid=0.3404 | cost acc=0.7534 mid=0.3617 | 112.0s
+[A0r10 seed 31415] accsel acc=0.7708 f1=0.6153 mid=0.1596 | cost acc=0.7660 mid=0.1702 | 227.3s
+[st10w3r10 seed 31415] accsel acc=0.6779 f1=0.6123 mid=0.6383 | cost acc=0.3075 mid=0.9362 | 221.3s
+[A0lr4r10 seed 888] accsel acc=0.7505 f1=0.6456 mid=0.3936 | cost acc=0.7447 mid=0.4043 | 112.6s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0lr4r10.json
+=== [12-12 10:59:59] DONE  A0lr4r10 ===
+[A0r10 seed 7] accsel acc=0.7466 f1=0.6455 mid=0.4043 | cost acc=0.7157 mid=0.4681 | 210.7s
+[st10w3r10 seed 7] accsel acc=0.7021 f1=0.6114 mid=0.5 | cost acc=0.3985 mid=0.8511 | 210.8s
+[A0r10 seed 13] accsel acc=0.7418 f1=0.6449 mid=0.4255 | cost acc=0.7070 mid=0.4574 | 202.3s
+[st10w3r10 seed 13] accsel acc=0.6983 f1=0.6270 mid=0.6277 | cost acc=0.3201 mid=0.9255 | 204.0s
+[A0r10 seed 99] accsel acc=0.7544 f1=0.6091 mid=0.2021 | cost acc=0.7263 mid=0.3404 | 198.3s
+[st10w3r10 seed 99] accsel acc=0.7002 f1=0.6267 mid=0.6277 | cost acc=0.3501 mid=0.9149 | 202.3s
+[A0r10 seed 2025] accsel acc=0.7495 f1=0.6069 mid=0.1915 | cost acc=0.7437 mid=0.2021 | 202.2s
+[st10w3r10 seed 2025] accsel acc=0.6799 f1=0.5934 mid=0.5 | cost acc=0.3810 mid=0.9043 | 198.3s
+[A0r10 seed 888] accsel acc=0.7660 f1=0.6386 mid=0.2553 | cost acc=0.7544 mid=0.2979 | 202.1s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0r10.json
+=== [12-12 11:16:19] DONE  A0r10 ===
+[st10w3r10 seed 888] accsel acc=0.6973 f1=0.6106 mid=0.5 | cost acc=0.3762 mid=0.8511 | 200.1s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st10w3r10.json
+=== [12-12 11:16:39] DONE  st10w3r10 ===
+########## D1 REVISION ALL DONE 12-12 11:16:39 ##########

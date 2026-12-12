@@ -495,6 +495,62 @@ def cost_report(probs, Y, C):
             "confusion": cm}
 
 
+# ---- θn 部署口径（D1 补实验 2026-12-12，审稿 Major Revision）----
+# 协议与 train_badh.py 完全一致：θn 只在验证集上选，测试集一次报告。
+# 消除口径混用指控：A0/软标签基线与 BADH 同样具备 argmax 与 θn 两种部署口径。
+THN_GRID = np.round(np.arange(0.30, 0.7001, 0.02), 2)   # θn 扫描网格（badh §2.5 同款）
+NEG_RECALL_CONST = 0.80                                  # 验证集消极召回约束
+FIXED_MID_TARGETS = [0.50, 0.55, 0.575]                  # 固定工作点（val 中性召回目标）
+
+
+def decide_single_thn(P, th_n):
+    """单头三分类的 θn 双阈值决策（与 train_badh.decide_single 同规则）：
+    P[:,1] ≥ θn → 中性；否则比较两极概率。"""
+    neu = P[:, 1] >= th_n
+    rest = np.where(P[:, 2] >= P[:, 0], 2, 0)
+    return np.where(neu, 1, rest)
+
+
+def thn_metrics(pred, Y):
+    prf = [_prf(pred, Y, c) for c in range(3)]
+    return {"acc": round(float((pred == Y).mean()), 4),
+            "macro_f1": round(float(np.mean([x[2] for x in prf])), 4),
+            "per_class_recall": [x[1] for x in prf],
+            "per_class_precision": [x[0] for x in prf],
+            "per_class_f1": [x[2] for x in prf],
+            "confusion": [[int(((pred == j) & (Y == i)).sum()) for j in range(3)] for i in range(3)],
+            "pred_neu_count": int((pred == 1).sum()),
+            "pred_neu_ratio": round(float((pred == 1).mean()), 4)}
+
+
+def thn_report_single(P_val, P_test, Yv, Yt):
+    """θn 只在验证集上选、测试集一次报告（train_badh.thn_select_and_report 同协议）。
+    返回 constrained（max val macro-F1 s.t. val neg_recall ≥ 0.80）/ fixed 工作点 /
+    val_curve / pareto_test。"""
+    val_curve = []
+    for th in THN_GRID:
+        val_curve.append({"th_n": round(float(th), 2),
+                          "val": thn_metrics(decide_single_thn(P_val, th), Yv)})
+    feasible = [c for c in val_curve if c["val"]["per_class_recall"][0] >= NEG_RECALL_CONST]
+    if feasible:
+        pick = max(feasible, key=lambda c: c["val"]["macro_f1"])
+    else:
+        pick = max(val_curve, key=lambda c: (c["val"]["per_class_recall"][0], c["val"]["macro_f1"]))
+    constrained = {"th_n": pick["th_n"], "feasible": bool(feasible), "val": pick["val"],
+                   "test": thn_metrics(decide_single_thn(P_test, pick["th_n"]), Yt)}
+    fixed = []
+    for tgt in FIXED_MID_TARGETS:
+        pk = min(val_curve, key=lambda c: abs(c["val"]["per_class_recall"][1] - tgt))
+        fixed.append({"target_mid_recall": tgt, "th_n": pk["th_n"],
+                      "val_mid_recall": pk["val"]["per_class_recall"][1],
+                      "test": thn_metrics(decide_single_thn(P_test, pk["th_n"]), Yt)})
+    pareto_test = [{"th_n": c["th_n"],
+                    "test": thn_metrics(decide_single_thn(P_test, c["th_n"]), Yt)}
+                   for c in val_curve]
+    return {"constrained": constrained, "fixed": fixed,
+            "val_curve": val_curve, "pareto_test": pareto_test}
+
+
 def full_metrics(probs, Y, YV, Vpred, g=None, kap=None, maxd=None, ctype=None):
     """§4.3 指标全集（代价敏感单独算）"""
     pred = probs.argmax(1)
@@ -810,19 +866,27 @@ def run_one(args, seed):
              "per_class_recall": [round(float(((predc == c) & (tm["y"] == c)).sum() / max(1, (tm["y"] == c).sum())), 4)
                                   for c in range(3)], "bias": bs.tolist()}
 
-    # ---- f1sel ----
+    # θn 部署口径（accsel，best-acc 权重；D1 2026-12-12）
+    probs_val_acc = softmax_np(vm2["logits"])
+    r_acc["thn"] = thn_report_single(probs_val_acc, probs, vm2["y"], tm["y"])
+
+    # ---- f1sel（D1 2026-12-12 扩展：全量指标 + θn 部署口径）----
     model.load_state_dict(best["f1"][1]); model.to(device)
     tf1 = eval_logits(model, te, args, device, layers)
-    acc_f, f1_f = acc_f1(tf1["logits"], tf1["y"])
-    r_f1 = {"acc": round(acc_f, 4), "macro_f1": round(f1_f, 4),
-            "per_class_recall": [round(float(((tf1["logits"].argmax(1) == c) & (tf1["y"] == c)).sum()
-                                            / max(1, (tf1["y"] == c).sum())), 4) for c in range(3)]}
+    vf1m = eval_logits(model, va, args, device, layers)
+    probs_f1 = softmax_np(tf1["logits"])
+    r_f1 = full_metrics(probs_f1, tf1["y"], tf1["yv"], tf1["val"],
+                        tf1["g"], tf1["kappa"], tf1["maxd"], tf1["ctype"])
+    r_f1["epoch"] = int(np.argmax([h["v_f1"] for h in hist]))
+    r_f1["valid_f1"] = round(float(best["f1"][0]), 4)
+    r_f1["thn"] = thn_report_single(softmax_np(vf1m["logits"]), probs_f1, vf1m["y"], tf1["y"])
 
     # ---- per-sample dump（供五项分析）----
     os.makedirs(DUMP_DIR, exist_ok=True)
     dump = dict(probs=probs, pred=probs.argmax(1), y=tm["y"], yv=tm["yv"], val=tm["val"],
                 kappa=tm["kappa"], delta=tm["delta"], spread=tm["spread"],
-                ctype=tm["ctype"], maxd=tm["maxd"])
+                ctype=tm["ctype"], maxd=tm["maxd"],
+                probs_val=probs_val_acc, y_val=vm2["y"])
     if tm["g"] is not None:
         dump["g"] = tm["g"]
     if tm.get("vhat_m") is not None:
