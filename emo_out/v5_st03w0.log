@@ -1,0 +1,8 @@
+=== [12-13 21:00:38] START st03w0v5 ===
+[st03w0v5 seed 42] accsel acc=0.7582 f1=0.6288 mid=0.2766 | cost acc=0.7128 mid=0.4468 | 185.8s
+[st03w0v5 seed 123] accsel acc=0.7553 f1=0.6499 mid=0.4043 | cost acc=0.6983 mid=0.5319 | 185.5s
+[st03w0v5 seed 777] accsel acc=0.7747 f1=0.6429 mid=0.2553 | cost acc=0.7166 mid=0.4681 | 183.8s
+[st03w0v5 seed 2024] accsel acc=0.7669 f1=0.6490 mid=0.3404 | cost acc=0.7147 mid=0.5213 | 184.0s
+[st03w0v5 seed 31415] accsel acc=0.7727 f1=0.6059 mid=0.1383 | cost acc=0.6954 mid=0.5426 | 182.2s
+done -> /home/ubuntu/mulEMO/emo_out/ag_st03w0v5.json
+=== [12-13 21:16:03] DONE st03w0v5 ===
