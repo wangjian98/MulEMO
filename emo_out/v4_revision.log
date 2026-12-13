@@ -1,0 +1,100 @@
+########## V4 M2+M3 RUN START 12-13 12:06:17 ##########
+=== [12-13 12:06:17] START A0lrOnly ===
+=== [12-13 12:06:17] START A0bsOnly ===
+=== [12-13 12:06:17] START A0cs_0001_16_30_00001 ===
+[A0cs_0001_16_30_00001 seed 42] accsel acc=0.7679 f1=0.6008 mid=0.1277 | cost acc=0.7631 mid=0.1596 | 143.6s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_0001_16_30_00001.json
+=== [12-13 12:08:44] DONE  A0cs_0001_16_30_00001 ===
+=== [12-13 12:08:44] START A0cs_0001_16_50_001 ===
+[A0bsOnly seed 42] accsel acc=0.7650 f1=0.6191 mid=0.2021 | cost acc=0.7360 mid=0.266 | 187.6s
+[A0lrOnly seed 42] accsel acc=0.7611 f1=0.6363 mid=0.2766 | cost acc=0.7515 mid=0.3404 | 224.5s
+[A0bsOnly seed 123] accsel acc=0.7611 f1=0.6116 mid=0.1915 | cost acc=0.7398 mid=0.234 | 186.2s
+[A0cs_0001_16_50_001 seed 42] accsel acc=0.7408 f1=0.6411 mid=0.4255 | cost acc=0.7108 mid=0.4574 | 229.4s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_0001_16_50_001.json
+=== [12-13 12:12:38] DONE  A0cs_0001_16_50_001 ===
+=== [12-13 12:12:38] START A0cs_0001_16_50_00001 ===
+[A0lrOnly seed 123] accsel acc=0.7698 f1=0.5937 mid=0.1064 | cost acc=0.7476 mid=0.2553 | 224.6s
+[A0bsOnly seed 777] accsel acc=0.7640 f1=0.6239 mid=0.2128 | cost acc=0.7553 mid=0.234 | 183.2s
+[A0cs_0001_16_50_00001 seed 42] accsel acc=0.7485 f1=0.6234 mid=0.234 | cost acc=0.7427 mid=0.2553 | 220.9s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_0001_16_50_00001.json
+=== [12-13 12:16:23] DONE  A0cs_0001_16_50_00001 ===
+=== [12-13 12:16:23] START A0cs_0001_32_30_00001 ===
+[A0lrOnly seed 777] accsel acc=0.7592 f1=0.5936 mid=0.1383 | cost acc=0.7321 mid=0.2553 | 220.1s
+[A0cs_0001_32_30_00001 seed 42] accsel acc=0.7485 f1=0.6234 mid=0.266 | cost acc=0.7447 mid=0.266 | 120.0s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_0001_32_30_00001.json
+=== [12-13 12:18:27] DONE  A0cs_0001_32_30_00001 ===
+=== [12-13 12:18:27] START A0cs_0001_32_50_001 ===
+[A0bsOnly seed 2024] accsel acc=0.7524 f1=0.6454 mid=0.3617 | cost acc=0.7147 mid=0.4255 | 183.6s
+[A0lrOnly seed 2024] accsel acc=0.7669 f1=0.6495 mid=0.3298 | cost acc=0.7253 mid=0.3723 | 229.6s
+[A0cs_0001_32_50_001 seed 42] accsel acc=0.7650 f1=0.6191 mid=0.2021 | cost acc=0.7360 mid=0.266 | 183.1s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_0001_32_50_001.json
+=== [12-13 12:21:35] DONE  A0cs_0001_32_50_001 ===
+=== [12-13 12:21:35] START A0cs_0001_32_50_00001 ===
+[A0bsOnly seed 31415] accsel acc=0.7631 f1=0.6226 mid=0.2234 | cost acc=0.7515 mid=0.3191 | 183.0s
+[A0cs_0001_32_50_00001 seed 42] accsel acc=0.7495 f1=0.6174 mid=0.234 | cost acc=0.7437 mid=0.2447 | 185.0s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_0001_32_50_00001.json
+=== [12-13 12:24:44] DONE  A0cs_0001_32_50_00001 ===
+=== [12-13 12:24:44] START A0cs_00003_16_30_00001 ===
+[A0bsOnly seed 7] accsel acc=0.7369 f1=0.6157 mid=0.2872 | cost acc=0.7311 mid=0.2872 | 183.7s
+[A0lrOnly seed 31415] accsel acc=0.7698 f1=0.6669 mid=0.3936 | cost acc=0.7592 mid=0.3936 | 216.4s
+[A0cs_00003_16_30_00001 seed 42] accsel acc=0.7785 f1=0.6489 mid=0.2447 | cost acc=0.7698 mid=0.2234 | 142.4s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00003_16_30_00001.json
+=== [12-13 12:27:11] DONE  A0cs_00003_16_30_00001 ===
+=== [12-13 12:27:11] START A0cs_00003_16_50_001 ===
+[A0bsOnly seed 13] accsel acc=0.7476 f1=0.5840 mid=0.1277 | cost acc=0.7427 mid=0.1489 | 186.0s
+[A0lrOnly seed 7] accsel acc=0.7660 f1=0.6338 mid=0.2447 | cost acc=0.7495 mid=0.3936 | 225.6s
+[A0cs_00003_16_50_001 seed 42] accsel acc=0.7698 f1=0.6117 mid=0.1596 | cost acc=0.7669 mid=0.2128 | 225.2s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00003_16_50_001.json
+=== [12-13 12:31:01] DONE  A0cs_00003_16_50_001 ===
+=== [12-13 12:31:01] START A0cs_00003_16_50_00001 ===
+[A0bsOnly seed 99] accsel acc=0.7718 f1=0.6243 mid=0.1915 | cost acc=0.7573 mid=0.1915 | 188.2s
+[A0lrOnly seed 13] accsel acc=0.7544 f1=0.6325 mid=0.2979 | cost acc=0.7147 mid=0.3936 | 217.0s
+[A0bsOnly seed 2025] accsel acc=0.7447 f1=0.6096 mid=0.2234 | cost acc=0.7418 mid=0.2234 | 182.9s
+[A0cs_00003_16_50_00001 seed 42] accsel acc=0.7679 f1=0.5903 mid=0.1064 | cost acc=0.7660 mid=0.1383 | 217.8s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00003_16_50_00001.json
+=== [12-13 12:34:43] DONE  A0cs_00003_16_50_00001 ===
+=== [12-13 12:34:43] START A0cs_00003_32_30_00001 ===
+[A0lrOnly seed 99] accsel acc=0.7592 f1=0.6120 mid=0.1915 | cost acc=0.7476 mid=0.2766 | 224.0s
+[A0cs_00003_32_30_00001 seed 42] accsel acc=0.7660 f1=0.6257 mid=0.2128 | cost acc=0.7437 mid=0.2553 | 118.3s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00003_32_30_00001.json
+=== [12-13 12:36:46] DONE  A0cs_00003_32_30_00001 ===
+=== [12-13 12:36:46] START A0cs_00003_32_50_001 ===
+[A0bsOnly seed 888] accsel acc=0.7563 f1=0.6422 mid=0.2979 | cost acc=0.7524 mid=0.2979 | 179.6s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0bsOnly.json
+=== [12-13 12:37:05] DONE  A0bsOnly ===
+=== [12-13 12:37:05] START A0cs_00003_32_50_00001 ===
+[A0lrOnly seed 2025] accsel acc=0.7698 f1=0.6328 mid=0.234 | cost acc=0.7660 mid=0.2553 | 221.8s
+[A0cs_00003_32_50_001 seed 42] accsel acc=0.7660 f1=0.6451 mid=0.2979 | cost acc=0.7302 mid=0.3404 | 181.8s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00003_32_50_001.json
+=== [12-13 12:39:52] DONE  A0cs_00003_32_50_001 ===
+=== [12-13 12:39:52] START A0cs_00001_16_30_00001 ===
+[A0cs_00003_32_50_00001 seed 42] accsel acc=0.7582 f1=0.5988 mid=0.1489 | cost acc=0.7602 mid=0.2128 | 185.7s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00003_32_50_00001.json
+=== [12-13 12:40:16] DONE  A0cs_00003_32_50_00001 ===
+=== [12-13 12:40:16] START A0cs_00001_16_50_001 ===
+[A0cs_00001_16_30_00001 seed 42] accsel acc=0.7524 f1=0.6480 mid=0.3723 | cost acc=0.7253 mid=0.3404 | 137.6s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00001_16_30_00001.json
+=== [12-13 12:42:15] DONE  A0cs_00001_16_30_00001 ===
+=== [12-13 12:42:15] START A0cs_00001_16_50_00001 ===
+[A0lrOnly seed 888] accsel acc=0.7563 f1=0.6587 mid=0.4362 | cost acc=0.7466 mid=0.4574 | 218.3s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0lrOnly.json
+=== [12-13 12:43:23] DONE  A0lrOnly ===
+=== [12-13 12:43:23] START A0cs_00001_32_30_00001 ===
+[A0cs_00001_16_50_001 seed 42] accsel acc=0.7611 f1=0.6363 mid=0.2766 | cost acc=0.7515 mid=0.3404 | 222.2s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00001_16_50_001.json
+=== [12-13 12:44:02] DONE  A0cs_00001_16_50_001 ===
+=== [12-13 12:44:02] START A0cs_00001_32_50_001 ===
+[A0cs_00001_32_30_00001 seed 42] accsel acc=0.7669 f1=0.6338 mid=0.2447 | cost acc=0.7563 mid=0.266 | 118.6s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00001_32_30_00001.json
+=== [12-13 12:45:26] DONE  A0cs_00001_32_30_00001 ===
+=== [12-13 12:45:26] START A0cs_00001_32_50_00001 ===
+[A0cs_00001_16_50_00001 seed 42] accsel acc=0.7602 f1=0.6349 mid=0.2766 | cost acc=0.7553 mid=0.3511 | 222.3s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00001_16_50_00001.json
+=== [12-13 12:46:01] DONE  A0cs_00001_16_50_00001 ===
+[A0cs_00001_32_50_001 seed 42] accsel acc=0.7708 f1=0.6457 mid=0.2766 | cost acc=0.7640 mid=0.3404 | 176.9s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00001_32_50_001.json
+=== [12-13 12:47:04] DONE  A0cs_00001_32_50_001 ===
+[A0cs_00001_32_50_00001 seed 42] accsel acc=0.7505 f1=0.6350 mid=0.3298 | cost acc=0.7485 mid=0.3298 | 164.2s
+done -> /home/ubuntu/mulEMO/emo_out/ag_A0cs_00001_32_50_00001.json
+=== [12-13 12:48:14] DONE  A0cs_00001_32_50_00001 ===
+########## V4 M2+M3 ALL DONE 12-13 12:48:14 ##########
