@@ -1,7 +1,7 @@
 #!/bin/bash
 # d6_check.sh — v6 Minor Revision 级联校验
 cd "$(dirname "$0")"
-P=paper_softlabel_zh.md
+if [ -f paper_softlabel_zh.md ]; then P=paper_softlabel_zh.md; elif [ -f docs/paper_softlabel_zh.md ]; then P=docs/paper_softlabel_zh.md; else echo 'paper not found'; exit 1; fi
 fail=0
 chk() { if grep -qF "$2" "$P"; then echo "✅ $1"; else echo "❌ $1"; fail=1; fi; }
 no() { if grep -qF "$2" "$P"; then echo "❌ $1 （残留）"; fail=1; else echo "✅ $1 （无残留）"; fi; }
