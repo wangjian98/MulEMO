@@ -24,21 +24,8 @@ Thumbs.db
 .vscode/
 *.iml
 
-# mulEMO 大文件 - 不进 git (单独存 COS / 本地备份)
-ch-sims-v2/results/models/flowmamba_o/**/*.pth
-ch-sims-v2/results/models/**/*.pth
+# 大文件不入库（单独存 COS / 本地备份）
 *.pth
-
-# method_a 是独立话题，等用户决定
-ch-sims-v2/results/method_a_5fold/
-ch-sims-v2/results/method_a_dryrun/
-
-# 临时日志
-/tmp/*.log
-/tmp/v*_ensemble*.log
-/tmp/v*_seed*.log
-
-# ---- 2026-11-29 清理补充：只入库代码与结论，不入库大数据与凭证 ----
 data/CHSims_unaligned_s.pkl
 data/raw/
 data/casia/*.wav
@@ -49,14 +36,9 @@ venv_u1/
 .cos_creds
 emo_out/*.npz
 emo_out/*.npy
-ch-sims-v2/pretrained_model/
-ch-sims-v2/.git.thuiar_backup/
-ch-sims-v2/show/
 
-# GateFuse-Emo 情绪线缓存数据（可由 prep_gatefuse.py 重建，不入库）
+# 情绪线缓存数据（可由 prep_*.py 重建，不入库）
 data/gatefuse/
-
-# 注：AnnoGate/软标签线缓存数据可重建，不入库
 data/annogate/
 emo_out/annogate_dump/
 # BADH 线（2026-12-08）：门值/概率中间转储不入库，可由 train_badh.py 重建
