@@ -2,7 +2,7 @@
 
 **BADH（Boundary-Adaptive Dual-Head）多模态情绪三分类模型**项目。数据：CH-SIMS v2.0 官方 split（train 2,722 / valid 647 / test 1,034，与 ICMI 2022 Table 1 逐项核验一致，同 split 严格比较）。
 
-> **2026-12-19 精简**：聚焦 BADH 线。已移除回归线（FlowMamba-O，`ch-sims-v2/`）、GateFuse 模型线、u1/U-T/mid/ensemble 探索线与 CASIA 数据集。入库内容全部可由 git 历史回溯，CASIA 已归档 COS，详见 `ARCHIVE_20261219.md`。
+> **2026-12-19 精简**：聚焦 BADH 线。已移除回归线（FlowMamba-O，`ch-sims-v2/`）、GateFuse 模型线、u1/U-T/mid/ensemble 探索线与 CASIA 数据集。入库内容全部可由 git 历史回溯，CASIA 已归档 COS，详见 `ARCHIVE_20261219.md`。同日二次精简：删除全部过程类文件（修订/检查/探测脚本、运行日志、中间转储），只保留核心运行文件与结果文件。
 
 ## BADH 是什么
 
@@ -39,9 +39,8 @@
 | BADH 主实验 + 6 消融（7 配置×5 种子） | `bash run_badh.sh` |
 | BADH 超参粗搜（v₀×σα×τ，18 组） | `bash run_badh_rp.sh` |
 | 10 种子显著性加固 + 合并 | `bash run_badh_10s.sh` → `python3 merge_10seeds.py` |
-| 基线 A0 / 软标签 / AnnoGate 矩阵 | `bash run_annogate_matrix.sh`（结果 `emo_out/ag_*.json`） |
-| 官方口径重跑（Acc-2/F1/Acc2_weak） | `bash run_official_repro.sh`（`emo_out/ag_*off.json`） |
-| 分析出表 | `python3 analyze_badh.py` / `analyze_annogate.py` / `d1_analyze.py` / `v4_analysis.py` |
+| 官方口径重跑（A0/软标签基线，Acc-2/F1/Acc2_weak） | `bash run_official_repro.sh`（`emo_out/ag_*off.json`；AnnoGate 矩阵历史结果 `emo_out/ag_*.json`） |
+| 分析出表 | `python3 analyze_badh.py` / `analyze_annogate.py` |
 
 依赖链：`train_badh.py` → `train_annogate.py`（AGSplit/collate/_prf）→ `emo_core.py`。
 AGSplit 读取：`emo_out/frames_*.npz`（音频特征帧）+ `emo_out/bgeb_*.npy`（文本向量）+ `data/gatefuse/*.npz`（视频池化/回归量）+ `data/annogate/*_vis.npz`（原始视频帧）。
@@ -70,10 +69,9 @@ AGSplit 读取：`emo_out/frames_*.npz`（音频特征帧）+ `emo_out/bgeb_*.np
 ```
 mulEMO/
 ├── train_badh.py / run_badh*.sh / analyze_badh.py / merge_10seeds.py     # BADH 主线
-├── train_annogate.py / run_annogate_matrix.sh / run_official_repro.sh …  # 基线框架（AnnoGate/软标签）
+├── train_annogate.py / run_official_repro.sh / analyze_annogate.py     # 基线框架（AnnoGate/软标签）
 ├── emo_core.py                                                          # 公共库（Split/MMSA 官方分箱）
-├── d1-d3 / v4 / v5 修订与分析脚本                                        # 论文修订线
-├── dump_frames.py / dump_text.py / decode_ppg.py / probe_text.py / prep_*.py  # 特征与数据管线（provenance）
+├── dump_frames.py / dump_text.py / decode_ppg.py / prep_*.py / fetch_raw_from_cos.py  # 特征与数据管线
 ├── data/ emo_out/ models/                                               # 数据 / 结果 / 预训练
 ├── docs/                                                                # 论文 + 回复信 + 图
 └── ARCHIVE_20261129.md / ARCHIVE_20261219.md                             # 归档与精简记录
