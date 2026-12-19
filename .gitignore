@@ -43,3 +43,8 @@ data/annogate/
 emo_out/annogate_dump/
 # BADH 线（2026-12-08）：门值/概率中间转储不入库，可由 train_badh.py 重建
 emo_out/badh_dump/
+
+# v1.1 分支规则（2026-12-19）：数据集派生文件不入分支
+data/u1_dataset.jsonl
+emo_out/asr_*.json
+emo_out/*_uid.json

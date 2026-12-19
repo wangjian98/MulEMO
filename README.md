@@ -4,6 +4,8 @@
 
 > **2026-12-19 精简**：聚焦 BADH 线。已移除回归线（FlowMamba-O，`ch-sims-v2/`）、GateFuse 模型线、u1/U-T/mid/ensemble 探索线与 CASIA 数据集。入库内容全部可由 git 历史回溯，CASIA 已归档 COS，详见 `ARCHIVE_20261219.md`。
 
+> **v1.1 分支**：发布用——仅含代码、论文与实验结果。数据集派生文件（`data/u1_dataset.jsonl`、`emo_out/asr_*.json`、`emo_out/*_uid.json`）与公开预训练模型（`models/`，SenseVoice/BGE）不入此分支，运行所需数据见「数据与不可再生资产」一节自备。
+
 ## BADH 是什么
 
 双头解耦 + 边界带自适应软标签（BAS）+ 验证集约束阈值 θ_n，修复全局软标签的精确率代价：
