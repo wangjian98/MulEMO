@@ -83,7 +83,6 @@ python3 prep_gatefuse.py && python3 prep_annogate.py
 | `bash run_badh_rp.sh` | 粗搜 top-5 × 2 套训练超参 = 10 配置×5 种子 | ~1 小时 |
 | `bash run_badh_10s.sh` + `python3 merge_10seeds.py` | 10 种子显著性加固（含基线 A0 / st10w3） | **37 分钟** |
 | `bash run_official_repro.sh` | 基线官方口径（Acc-2 / F1 / Acc2_weak）复现 | ~20 分钟 |
-| `bash run_annogate_matrix.sh` | AnnoGate 25 配置矩阵（基线全景） | 数小时 |
 
 **单次训练（自定义参数）**：
 
@@ -110,8 +109,7 @@ python3 train_badh.py --name my_exp --seeds 42 \
 
 ```bash
 python3 analyze_badh.py      # 汇总 badh_*.json，对照基线 A0 / st10w3，5 项成功标准 + 配对 t 检验，输出 markdown
-python3 analyze_annogate.py  # 基线矩阵聚合
-python3 v4_analysis.py       # v4 修订分析（论文表 10）
+python3 analyze_annogate.py  # 基线矩阵聚合（ag_*.json）
 ```
 
 ## 7. 结果与论文对照
@@ -127,3 +125,4 @@ python3 v4_analysis.py       # v4 修订分析（论文表 10）
 3. 服务器上跑实验用 main 分支（v1.1 供对外发布/留档，见 §1）
 4. `data/gatefuse/` 名字带 GateFuse，但它是 AGSplit 的数据依赖，与已移除的 GateFuse 模型线无关
 5. CASIA 数据已随 2026-12-19 精简移除，归档在 COS `mulEMO/archive_20261219/`；被删入库内容回溯：`git show 40912b5^:<path>`
+6. 2026-12-19 二次精简移除了全部过程类文件（修订/检查/探测脚本与运行日志，论文引用的 `run_annogate_matrix.sh`/`loss_grid_runner.sh` 也在其中）——回溯见 `ARCHIVE_20261219.md` 对应小节
