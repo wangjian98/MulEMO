@@ -6,6 +6,8 @@
 
 > **v1.1 分支**：发布用——仅含代码、论文与实验结果。数据集派生文件（`data/u1_dataset.jsonl`、`emo_out/asr_*.json`、`emo_out/*_uid.json`）与公开预训练模型（`models/`，SenseVoice/BGE）不入此分支，运行所需数据见「数据与不可再生资产」一节自备。
 
+> **2026-12-21 二次核查精简**：清除 U1 文本编码器探索线残留（`bges`/`erl`/`probe`，共 8 个 json + 本地 npy）；AnnoGate 矩阵、fg/st 网格与 A0 超参变体结果经逐行引用核查**保留**——主线论文一 §6（诊断/假说检验/表6/表7）与 BADH 论文基线的证据链。（归档说明文件已按指令移除，判定记录见 git 历史 07048f3）
+
 ## BADH 是什么
 
 双头解耦 + 边界带自适应软标签（BAS）+ 验证集约束阈值 θ_n，修复全局软标签的精确率代价：
@@ -51,7 +53,7 @@ AGSplit 读取：`emo_out/frames_*.npz`（音频特征帧）+ `emo_out/bgeb_*.np
 
 - `data/CHSims_unaligned_s.pkl`（3.4G 官方数据；`CHSims_aligned2.pkl`、`SimsLargeV6.pkl` 为其符号链接 = 官方 config 引用名）
 - `emo_out/frames_{train,valid,test}.npz`（1.05G，SenseVoice L12–L48 hidden states + CTC 后验；**原始 wav 已删，本地唯一来源**，COS 有归档）
-- `emo_out/bgeb_*.npy` / `bges_*` / `erl_*`（BGE 系文本向量，来源 `dump_text.py`；`asr_*.json` 由 `decode_ppg.py` 从 CTC 后验解码）
+- `emo_out/bgeb_*.npy` / `bgeb_asr_*`（BGE 文本向量：gold 转写 / ASR 转写，来源 `dump_text.py`；`asr_*.json` 由 `decode_ppg.py` 从 CTC 后验解码）
 - `data/gatefuse/`（`prep_gatefuse.py` 可重建）、`data/annogate/`（`prep_annogate.py` 可重建）
 - `models/`（SenseVoiceSmall + bge-base-zh-v1.5）、`data/u1_dataset.jsonl`（`dump_text.py` 文本源）
 - COS 归档与回补方法：`ARCHIVE_20261129.md`（`venv_u1/bin/coscmd`）
