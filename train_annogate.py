@@ -75,6 +75,7 @@ class AGSplit:
         self.text_ok = False
         if os.path.exists(tp):
             v = np.load(tp)
+            self.text = np.zeros((n, v.shape[1]), np.float32)   # 维度随 npy（bgebcat=1536）
             m = {u: i for i, u in enumerate(json.load(open(tu)))}
             idx = np.array([m.get(u, -1) for u in self.uid])
             ok = idx >= 0
@@ -121,9 +122,11 @@ class AGSplit:
         return self.sp.get(i)
 
 
-def collate(idx_list, sp, layers, maxt, train, rng, need_audio=True, need_raw_vis=False):
+def collate(idx_list, sp, layers, maxt, train, rng, need_audio=True, need_raw_vis=False,
+            use_lp=False):
     """audio 帧路径与 train_gatefuse.py 完全一致（随机裁剪/帧 dropout 增强）；
-    额外返回外生一致性量与原始视频帧"""
+    额外返回外生一致性量与原始视频帧。
+    use_lp=True：每帧 CTC 后验 top-K (lp, log-prob) 经 exp 转概率后拼接到 hemo 帧特征尾部（语音概率注入）。"""
     if need_audio:
         H = []
         for i in idx_list:
@@ -134,6 +137,8 @@ def collate(idx_list, sp, layers, maxt, train, rng, need_audio=True, need_raw_vi
                 st = rng.randint(0, max(1, t - 32))
                 t = min(t, st + rng.randint(48, maxt)) if t > 48 else t
             h = np.concatenate([x[:t].astype(np.float32) for x in hs], axis=1)
+            if use_lp:
+                h = np.concatenate([h, np.exp(it["lp"][:t].astype(np.float32))], axis=1)
             if train and t > 10:
                 nm = max(1, int(t * 0.08))
                 for p in rng.sample(range(t), nm):

@@ -39,6 +39,7 @@ pip install torch==2.11.0 numpy==1.26.4 scikit-learn scipy
 | `emo_out/frames_{train,valid,test}.npz` | SenseVoice 音频特征帧（L12–L48 + CTC 后验），**原始 wav 已删，此为唯一来源** | 1.05G | COS 回补（§3.2）或从 CH-SIMS 原始音频重建（§3.3） |
 | `emo_out/frames_*_uid.json` | 样本 uid 对齐索引（AGSplit 运行时必读） | 小 | main 分支取回，或管线自动产出 |
 | `emo_out/bgeb_{split}.npy + _uid.json` | BGE-base 文本向量（AGSplit 默认 `--text bgeb`） | 13M | `dump_text.py` 重建 |
+| `emo_out/bgeb_asr_{split}.npy` / `bgebcat_*` | ASR 转写 / gold⊕ASR 拼接文本向量（`run_text_asr.sh` 消融用） | 21M | `dump_text.py --src asr` 重建；`bgebcat` 由 `run_text_asr.sh` 前置自动生成 |
 | `data/gatefuse/{split}.npz` | 视频池化特征 + 三模态回归量（AGSplit 读取；名字带 GateFuse 但与 GateFuse 模型线无关） | 19M | `prep_gatefuse.py`（需 pkl） |
 | `data/annogate/{split}_vis.npz` | 原始视频帧（Bi-GRU 帧级编码用，`--bigru 1`） | 82M | `prep_annogate.py`（需 pkl） |
 | `data/CHSims_unaligned_s.pkl` | CH-SIMS v2.0 官方数据（`CHSims_aligned2.pkl`、`SimsLargeV6.pkl` 为其符号链接，对应官方 config 文件名） | 3.4G | 公开数据集申请 / 内部服务器已有 |
@@ -83,6 +84,7 @@ python3 prep_gatefuse.py && python3 prep_annogate.py
 | `bash run_badh_rp.sh` | 粗搜 top-5 × 2 套训练超参 = 10 配置×5 种子 | ~1 小时 |
 | `bash run_badh_10s.sh` + `python3 merge_10seeds.py` | 10 种子显著性加固（含基线 A0 / st10w3） | **37 分钟** |
 | `bash run_official_repro.sh` | 基线官方口径（Acc-2 / F1 / Acc2_weak）复现 | ~20 分钟 |
+| `bash run_text_asr.sh` → `python3 analyze_text_asr.py` | 语义/语音概率/ASR 文本消融（7 配置×5 种子，2026-12-21） | ~50 分钟 |
 
 **单次训练（自定义参数）**：
 
@@ -101,6 +103,7 @@ python3 train_badh.py --name my_exp --seeds 42 \
 | `--lam_val` | 0.5 | 价量约束权重（`0` = 消融） |
 | `--pol_w` | 1 | 极性头损失权重（`0` = 消融） |
 | `--mods / --text / --layers` | `atv` / `bgeb` / `36,48` | 模态 / 文本向量来源 / 音频层选择 |
+| `--use_lp` | `0` | `1` = 音频帧特征尾部拼接 CTC 后验 top-K 概率（语音概率注入，2026-12-21 新增） |
 | `--seeds` | 5 个 | 多种子逗号分隔，结果按种子分别落盘 |
 
 **建议复现顺序**：先 `run_official_repro.sh` 对上 `emo_out/ag_*off.json`（基线锚点），再跑 `run_badh.sh`（主结果），最后 `run_badh_10s.sh` + `merge_10seeds.py`（显著性）。
@@ -110,6 +113,7 @@ python3 train_badh.py --name my_exp --seeds 42 \
 ```bash
 python3 analyze_badh.py      # 汇总 badh_*.json，对照基线 A0 / st10w3，5 项成功标准 + 配对 t 检验，输出 markdown
 python3 analyze_annogate.py  # 基线矩阵聚合（ag_*.json）
+python3 analyze_text_asr.py  # 文本/ASR/语音概率消融矩阵汇总（badh_ta_*.json），5-seed mean±std + 配对差
 ```
 
 ## 7. 结果与论文对照

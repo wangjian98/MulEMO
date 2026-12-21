@@ -170,7 +170,7 @@ def eval_badh(model, sp, args, device, layers):
     with torch.no_grad():
         for s in range(0, sp.n, 64):
             idx = list(range(s, min(sp.n, s + 64)))
-            b = collate(idx, sp, layers, args.maxt, False, None, need_a, need_raw)
+            b = collate(idx, sp, layers, args.maxt, False, None, need_a, need_raw, bool(args.use_lp))
             a = b["a"].to(device) if b["a"] is not None else None
             msk = b["m"].to(device) if b["m"] is not None else None
             out = model(a, msk, b["tx"].to(device), b["vs"].to(device),
@@ -260,7 +260,8 @@ def run_one(args, seed):
     if not tr.text_ok:
         raise RuntimeError(f"文本向量 {args.text} 不可用")
 
-    model = BADHNet(d_audio=sum(D_HEMO for _ in layers), d_text=tr.text_dim,
+    k_lp = tr.sp.lp.shape[1] if args.use_lp else 0
+    model = BADHNet(d_audio=sum(D_HEMO for _ in layers) + k_lp, d_text=tr.text_dim,
                     d_vis=tr.vis.shape[1], mods=tuple(args.mods),
                     d=args.d, dt=args.dt, dv=args.dv, dropout=args.dropout,
                     use_bigru=need_raw, head=args.head).to(device)
@@ -309,7 +310,7 @@ def run_one(args, seed):
             bidx = idxs[s:s + args.batch]
             if len(bidx) < 2:
                 continue
-            b = collate(bidx, tr, layers, args.maxt, True, rng, need_a, need_raw)
+            b = collate(bidx, tr, layers, args.maxt, True, rng, need_a, need_raw, bool(args.use_lp))
             y = b["y"].to(device); yv = b["yv"].to(device)
             out = batch_forward(b, True)
             idx_t = torch.as_tensor(bidx, device=device)
@@ -380,6 +381,7 @@ def run_one(args, seed):
             "bas_mode": args.bas_mode, "v0": args.v0, "sigma": args.sigma,
             "tau_soft": args.tau_soft, "lam_p": args.lam_p, "lam_val": args.lam_val,
             "pol_w": bool(args.pol_w), "bigru": bool(args.bigru), "mods": args.mods,
+            "use_lp": bool(args.use_lp), "text": args.text,
             "epochs": args.epochs, "batch": args.batch, "lr": args.lr, "wd": args.wd,
             "soft_centers": centers.tolist(), "n_params": n_params,
             "f1sel": results["f1sel"], "accsel": results["accsel"],
@@ -399,6 +401,8 @@ def main():
     ap.add_argument("--lam_val", type=float, default=0.5)
     ap.add_argument("--pol_w", type=int, default=1)
     ap.add_argument("--bigru", type=int, default=0)
+    ap.add_argument("--use_lp", type=int, default=0,
+                    help="1=音频帧特征尾部拼接 CTC 后验 top-K 概率（语音概率注入）")
     ap.add_argument("--mods", default="atv")
     ap.add_argument("--text", default="bgeb")
     ap.add_argument("--frames", default="frames")
@@ -418,6 +422,7 @@ def main():
     args = ap.parse_args()
 
     assert set(args.mods) <= set(MODS_CANON) and args.mods, "mods 必须是 a/t/v 的非空子集"
+    assert not args.use_lp or "a" in args.mods, "use_lp 需要音频分支 (a)"
     out_path = f"{OUT}/badh_{args.name}.json"
     res = []
     for sd in [int(x) for x in args.seeds.split(",")]:
